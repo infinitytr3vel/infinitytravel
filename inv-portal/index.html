@@ -171,6 +171,13 @@
 
             <!-- أزرار سريعة ومعلومات الموظف -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- مؤشر حالة الاتصال بقاعدة البيانات (Google Sheets) -->
+                <div id="db-status-badge"
+                    class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600">
+                    <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span>تخزين محلي</span>
+                </div>
+
                 <!-- زر الأرشيف -->
                 <button onclick="openArchiveModal()"
                     class="relative px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
@@ -179,11 +186,6 @@
                     <span id="archive-count-badge" class="bg-blue-700 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">1</span>
                 </button>
 
-                <!-- اسم الموظف -->
-                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-100 text-xs font-bold text-blue-900">
-                    <i class="fa-solid fa-circle-user text-blue-600 text-base"></i>
-                    <span id="active-staff-name">الموظف: admin</span>
-                </div>
                 <!-- اسم الموظف (يُحفظ محلياً لتسجيله في الأرشيف) -->
                 <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-100 text-xs font-bold text-blue-900">
                     <i class="fa-solid fa-circle-user text-blue-600 text-base"></i>
@@ -255,13 +257,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">اسم العميل</label>
-                        <input type="text" id="inp-client-name" value=""
+                        <input type="text" id="inp-client-name" value="أ \ احمد عادل الشافعى"
                             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold"
                             placeholder="مثال: أ \ محمد علي">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف / واتساب</label>
-                        <input type="tel" id="inp-client-phone" value="" dir="ltr"
+                        <input type="tel" id="inp-client-phone" value="01040060077" dir="ltr"
                             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-right"
                             placeholder="01xxxxxxxxx">
                     </div>
@@ -447,7 +449,7 @@
             <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- زر اعتماد وحفظ -->
-                    <button type="button" onclick="saveAndIncrementInvoice()"
+                    <button type="button" id="btn-save-invoice" onclick="saveAndIncrementInvoice()"
                         class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0b2253] to-[#164087] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-2">
                         <i class="fa-solid fa-check-double text-cyan-300"></i>
                         <span>اعتماد وحفظ في الأرشيف</span>
@@ -683,14 +685,14 @@
                                         <div class="col-span-3 text-[16px] font-extrabold text-[#0b2253] font-inter">Name</div>
                                         <div class="col-span-1 text-center font-extrabold text-base">:</div>
                                         <div id="out-client-name" class="col-span-8 text-[19px] font-black text-[#0b2253] text-left" dir="rtl" style="text-align: left;">
-                                            
+                                            أ \ احمد عادل الشافعى
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-12 items-center py-1">
                                         <div class="col-span-3 text-[16px] font-extrabold text-[#0b2253] font-inter">Phone</div>
                                         <div class="col-span-1 text-center font-extrabold text-base">:</div>
                                         <div id="out-client-phone" class="col-span-8 text-[18px] font-extrabold text-[#0b2253] font-inter tracking-wide">
-                                            
+                                            01040060077
                                         </div>
                                     </div>
                                 </div>
@@ -924,7 +926,12 @@
                         placeholder="ابحث بالاسم، الهاتف، أو رقم الفاتورة..."
                         class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white">
                 </div>
-                <div class="flex items-center gap-3 text-xs font-extrabold">
+                <div class="flex items-center gap-2.5 text-xs font-extrabold">
+                    <button type="button" onclick="syncFromGoogleSheets(true)"
+                        class="px-3 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>تحديث الشيت</span>
+                    </button>
                     <div class="bg-blue-100 text-blue-900 px-3 py-2 rounded-xl">
                         عدد الفواتير: <span id="stat-total-count">0</span>
                     </div>
@@ -1034,6 +1041,9 @@
         const EN_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
         // حالة التطبيق في الذاكرة
+        // رابط Google Apps Script Web App المرتبط بشيت فواتير Infinity Travel
+        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzO7ZAvYNKGdM6z-T9DvtpcHRg1WwMrs3cXQOmFhGBRJacnqlgRw-duuivqTrvjgdPm/exec';
+
         let currentBookingType = 'cruise';
         let invoiceSequence = 1290;
         let currentStaff = 'موظف الحجز';
@@ -1044,8 +1054,8 @@
                 id: 'IT-2026-1290',
                 type: 'cruise',
                 issueDate: new Date().toISOString().split('T')[0],
-                clientName: '',
-                clientPhone: '',
+                clientName: 'أ \\ احمد عادل الشافعى',
+                clientPhone: '01040060077',
                 itemEn: 'Jazz Crown Prince',
                 itemAr: 'جاز كروان برنس',
                 unitIndex: 0,
@@ -1088,6 +1098,81 @@
                 localStorage.setItem('infinity_travel_seq', String(invoiceSequence));
             } catch (err) {
                 console.warn('Could not save to LocalStorage:', err);
+            }
+        }
+
+        // تحديث مؤشر حالة الاتصال مع Google Sheets في الشريط العلوي
+        function updateDbStatusBadge(state) {
+            const badge = document.getElementById('db-status-badge');
+            if (!badge) return;
+            const states = {
+                local: {
+                    cls: 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600',
+                    dot: 'bg-slate-400',
+                    text: 'تخزين محلي'
+                },
+                syncing: {
+                    cls: 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700',
+                    dot: 'bg-amber-500 animate-pulse',
+                    text: 'جاري المزامنة...'
+                },
+                connected: {
+                    cls: 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700',
+                    dot: 'bg-emerald-500',
+                    text: 'متصل بـ Google Sheets'
+                },
+                error: {
+                    cls: 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700',
+                    dot: 'bg-rose-500',
+                    text: 'تعذر الاتصال بالشيت'
+                }
+            };
+            const s = states[state] || states.local;
+            badge.className = s.cls;
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${s.dot}"></span><span>${s.text}</span>`;
+        }
+
+        // جلب أحدث الفواتير والترقيم التلقائي من Google Sheets
+        async function syncFromGoogleSheets(showNotification = false) {
+            if (!GOOGLE_SHEET_API_URL) {
+                updateDbStatusBadge('local');
+                if (showNotification) {
+                    showToast('يرجى إضافة رابط GOOGLE_SHEET_API_URL في الكود أولاً.', 'warning');
+                }
+                return;
+            }
+
+            updateDbStatusBadge('syncing');
+            try {
+                const res = await fetch(GOOGLE_SHEET_API_URL, { method: 'GET' });
+                const data = await res.json();
+
+                if (data && data.ok) {
+                    if (Array.isArray(data.invoices) && data.invoices.length > 0) {
+                        invoiceArchive = data.invoices;
+                    }
+                    if (data.lastSeq && data.lastSeq >= invoiceSequence) {
+                        invoiceSequence = data.lastSeq;
+                        const year = new Date().getFullYear();
+                        document.getElementById('inp-invoice-no').value = `IT-${year}-${invoiceSequence + 1}`;
+                        updateInvoicePreview();
+                    }
+                    document.getElementById('archive-count-badge').textContent = invoiceArchive.length;
+                    persistArchive();
+                    renderArchiveList();
+                    updateDbStatusBadge('connected');
+                    if (showNotification) {
+                        showToast(`تمت المزامنة بنجاح (${invoiceArchive.length} فاتورة في الشيت)`, 'success');
+                    }
+                } else {
+                    throw new Error(data.error || 'Unknown Sheets error');
+                }
+            } catch (err) {
+                console.error('Google Sheets Sync Error:', err);
+                updateDbStatusBadge('error');
+                if (showNotification) {
+                    showToast('تعذر جلب البيانات من Google Sheets، يتم عرض النسخة المحلية.', 'error');
+                }
             }
         }
 
@@ -1373,43 +1458,39 @@
             document.getElementById('inv-sign-container').style.opacity = document.getElementById('chk-show-sign').checked ? '1' : '0';
             document.getElementById('inv-qr-wrapper').style.opacity = document.getElementById('chk-show-qr').checked ? '1' : '0';
 
-            // تحديث QR Code التحقق
-            updateQRCode(`Infinity Travel | Inv: ${invNo} | Client: ${clientName} | Total: ${formattedAmount} ${currency} | Status: ${status.toUpperCase()}`);
-        }
-
-        function updateQRCode(text) {
-            const qrContainer = document.getElementById('inv-qrcode');
-            qrContainer.innerHTML = '';
+            // تحديث كود التحقق QR Code تلقائياً ببيانات الفاتورة
             try {
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(qrContainer, {
-                        text: text,
-                        width: 78,
-                        height: 78,
+                const qrEl = document.getElementById('inv-qrcode');
+                if (qrEl && typeof QRCode !== 'undefined') {
+                    qrEl.innerHTML = '';
+                    const qrText = `Infinity Travel | ${invNo} | ${clientName} | ${formattedAmount} ${currency}`;
+                    new QRCode(qrEl, {
+                        text: qrText,
+                        width: 74,
+                        height: 74,
                         colorDark: '#0b2253',
                         colorLight: '#ffffff',
                         correctLevel: QRCode.CorrectLevel.M
                     });
                 }
             } catch (err) {
-                console.error('QR Error:', err);
+                console.warn('QR generation skipped:', err);
             }
         }
 
         // ---------------------------------------------------------
-        // 7. الترقيم التلقائي والأرشيف
+        // 7. الترقيم التلقائي وإدارة الأرشيف والمزامنة مع Google Sheets
         // ---------------------------------------------------------
         function generateNextInvoiceNo() {
-            invoiceSequence++;
+            invoiceSequence += 1;
             const year = new Date().getFullYear();
-            const newNo = `IT-${year}-${invoiceSequence}`;
-            document.getElementById('inp-invoice-no').value = newNo;
-            persistArchive();
+            document.getElementById('inp-invoice-no').value = `IT-${year}-${invoiceSequence}`;
             updateInvoicePreview();
-            showToast(`تم توليد رقم الفاتورة الجديد: ${newNo}`, 'info');
         }
 
-        function saveAndIncrementInvoice() {
+        async function saveAndIncrementInvoice() {
+            const btn = document.getElementById('btn-save-invoice');
+            const origHTML = btn ? btn.innerHTML : '';
             const invNo = document.getElementById('inp-invoice-no').value.trim();
             const record = {
                 id: invNo,
@@ -1428,20 +1509,57 @@
                 payment: document.getElementById('inp-payment').value,
                 status: document.getElementById('inp-status').value,
                 staff: currentStaff,
-                createdAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+                createdAt: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
             };
 
-            // تحديث إذا كانت موجودة أو إضافتها في البداية
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الحفظ...</span>`;
+            }
+
+            // تحديث الأرشيف المحلي فوراً
             const existingIdx = invoiceArchive.findIndex(item => item.id === invNo);
             if (existingIdx >= 0) {
                 invoiceArchive[existingIdx] = record;
-                showToast(`تم تحديث الفاتورة ${invNo} في الأرشيف`, 'success');
             } else {
                 invoiceArchive.unshift(record);
-                showToast(`تم اعتماد وحفظ الفاتورة ${invNo} بنجاح!`, 'success');
+            }
+            document.getElementById('archive-count-badge').textContent = invoiceArchive.length;
+
+            // إرسال الفاتورة إلى Google Sheets إذا كان الرابط مضافاً
+            let savedToCloud = false;
+            if (GOOGLE_SHEET_API_URL) {
+                updateDbStatusBadge('syncing');
+                try {
+                    const res = await fetch(GOOGLE_SHEET_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(record)
+                    });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        savedToCloud = true;
+                        updateDbStatusBadge('connected');
+                    } else {
+                        throw new Error(data.error || 'Sheet save error');
+                    }
+                } catch (err) {
+                    console.error('Google Sheets Save Error:', err);
+                    updateDbStatusBadge('error');
+                    showToast('تم الحفظ محلياً، لكن تعذر الإرسال لـ Google Sheets!', 'warning');
+                }
             }
 
-            document.getElementById('archive-count-badge').textContent = invoiceArchive.length;
+            if (savedToCloud) {
+                showToast(`تم حفظ الفاتورة ${invNo} في Google Sheets بنجاح!`, 'success');
+            } else if (!GOOGLE_SHEET_API_URL) {
+                showToast(existingIdx >= 0 ? `تم تحديث الفاتورة ${invNo} في الأرشيف` : `تم اعتماد وحفظ الفاتورة ${invNo} بنجاح!`, 'success');
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+            }
 
             // تجهيز الرقم التالي تلقائياً
             const match = invNo.match(/(\d+)$/);
@@ -1713,6 +1831,9 @@
             // تهيئة نوع الحجز الافتراضي وتحديث المعاينة
             setBookingType('cruise', true);
             fitInvoicePreview();
+
+            // مزامنة الفواتير والترقيم تلقائياً من Google Sheets عند فتح البوابة
+            syncFromGoogleSheets(false);
 
             // إعادة التحجيم عند تغيير حجم الشاشة
             window.addEventListener('resize', fitInvoicePreview);
