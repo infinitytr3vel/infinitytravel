@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>بوابة فواتير Infinity Travel | نظام إصدار الفواتير الذكي</title>
 
-    <!-- خطوط جوجل: Cairo للعربية الاحترافية و Inter/Plus Jakarta Sans للإنجليزية -->
+    <!-- خطوط جوجل: Cairo للعربية الاحترافية و Inter للإنجليزية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -196,7 +196,6 @@
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>دخول إلى نظام الفواتير</span>
                 </button>
-
             </form>
         </div>
     </div>
@@ -581,7 +580,7 @@
                                 <div class="flex items-center justify-between gap-4 pb-2">
                                     <!-- اللوجو يسار -->
                                     <div class="w-[235px] flex items-center justify-center" id="inv-logo-container">
-                                        <!-- شعار Infinity Travel SVG مطابق تماماً للصورة الأصلية المرفقة -->
+                                        <!-- شعار Infinity Travel SVG -->
                                         <svg viewBox="0 0 320 205" class="w-[205px] h-auto" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
                                                 <linearGradient id="infLoopGrad" x1="40" y1="85" x2="265" y2="115" gradientUnits="userSpaceOnUse">
@@ -647,7 +646,6 @@
 
                                             <!-- كلمة infinity الكحلية مع النقط السماوية فوق حروف i -->
                                             <g font-family="Inter, sans-serif" font-weight="800" font-size="56" fill="#052459" letter-spacing="-1.5">
-                                                <!-- نستخدم الحرف ı بدون نقطة لنرسم النقط السماوية بدقة -->
                                                 <text x="160" y="166" text-anchor="middle">ınfınıty</text>
                                             </g>
                                             <!-- النقط الثلاث السماوية فوق حروف i -->
@@ -882,7 +880,7 @@
                                     <div class="text-[15.5px] font-black text-[#0b2253] leading-tight">مدير الشركة</div>
                                     <div class="text-[12.5px] font-bold text-[#0b2253]/85 font-inter mb-1">Managing Director</div>
                                     <div id="inv-sign-container" class="h-[58px] flex items-center justify-center">
-                                        <!-- إمضاء حبر أزرق واقعي SVG مطابق للأصل -->
+                                        <!-- إمضاء حبر أزرق واقعي SVG -->
                                         <svg viewBox="0 0 210 75" class="w-[155px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M18 52 C28 32, 62 12, 84 15 C96 17, 74 44, 52 54 C36 60, 22 57, 36 45 C58 26, 98 10, 102 18 C105 26, 75 56, 68 68 C65 73, 82 42, 96 34 C104 30, 102 44, 110 42 C116 40, 120 32, 126 36 C130 39, 134 33, 142 36 C149 39, 148 52, 141 55 C135 58, 138 42, 152 38 C166 34, 185 30, 200 28"
                                                   stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -894,7 +892,7 @@
                                 <!-- ختم الشركة الدائري (منتصف) -->
                                 <div class="col-span-4 flex items-center justify-center border-x-2 border-[#0b2253]/25 py-0.5">
                                     <div id="inv-stamp-container" class="stamp-effect flex items-center justify-center">
-                                        <!-- ختم Infinity Travel الدائري SVG عالي الدقة مع تصحيح Hurghada -->
+                                        <!-- ختم Infinity Travel الدائري SVG عالي الدقة -->
                                         <svg viewBox="0 0 200 200" class="w-[138px] h-[138px]" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
                                                 <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100"/>
@@ -914,12 +912,12 @@
                                             <text x="27" y="106" fill="#1d4ed8" font-size="16" text-anchor="middle">★</text>
                                             <text x="173" y="106" fill="#1d4ed8" font-size="16" text-anchor="middle">★</text>
 
-                                            <!-- النص السفلي المقوس (مصحح Hurghada) -->
+                                            <!-- النص السفلي المقوس -->
                                             <text fill="#1d4ed8" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">
                                                 <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">C.R. 143872 - Hurghada</textPath>
                                             </text>
 
-                                            <!-- الشعار المصغر داخل الختم مطابق للوجو الأصلي -->
+                                            <!-- الشعار المصغر داخل الختم -->
                                             <g transform="translate(50, 56) scale(0.31)">
                                                 <path d="M63 63 C50 84, 52 115, 76 126 C106 139, 136 122, 161 95 C185 69, 214 57, 240 65 C262 72, 271 95, 260 115 C248 135, 217 140, 191 129"
                                                       fill="none" stroke="#1d4ed8" stroke-width="14" stroke-linecap="round"/>
@@ -1087,13 +1085,12 @@
         const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const EN_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-        // حالة التطبيق في الذاكرة (In-Memory State)
+        // حالة التطبيق في الذاكرة
         let currentBookingType = 'cruise';
         let invoiceSequence = 1290;
         let currentStaff = 'admin';
-        let qrCodeInstance = null;
 
-        // أرشيف مبدئي يحتوي على مثال الفاتورة الأصلية
+        // أرشيف مبدئي يحتوي على مثال الفاتورة الأصلية (مع تحميل المحفوظ من localStorage إن وجد)
         let invoiceArchive = [
             {
                 id: 'IT-2026-1290',
@@ -1115,6 +1112,32 @@
                 createdAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
             }
         ];
+
+        // محاولة استرجاع الأرشيف والترقيم من التخزين المحلي للمتصفح
+        try {
+            const savedArchive = localStorage.getItem('infinity_travel_archive');
+            const savedSeq = localStorage.getItem('infinity_travel_seq');
+            if (savedArchive) {
+                const parsed = JSON.parse(savedArchive);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    invoiceArchive = parsed;
+                }
+            }
+            if (savedSeq && !isNaN(parseInt(savedSeq, 10))) {
+                invoiceSequence = parseInt(savedSeq, 10);
+            }
+        } catch (err) {
+            console.warn('LocalStorage unavailable:', err);
+        }
+
+        function persistArchive() {
+            try {
+                localStorage.setItem('infinity_travel_archive', JSON.stringify(invoiceArchive));
+                localStorage.setItem('infinity_travel_seq', String(invoiceSequence));
+            } catch (err) {
+                console.warn('Could not save to LocalStorage:', err);
+            }
+        }
 
         // ---------------------------------------------------------
         // 2. نظام الإشعارات الأنيق (Toast)
@@ -1158,7 +1181,7 @@
             const pass = document.getElementById('login-pass').value.trim();
             const errBox = document.getElementById('login-error');
 
-            // قبول admin/1234 أو أي اسم موظف مع 1234 للتجربة السلسة
+            // قبول admin/1234 أو أي اسم موظف مع 1234
             if (user.length >= 2 && pass === '1234') {
                 currentStaff = user;
                 document.getElementById('active-staff-name').textContent = `الموظف: ${currentStaff}`;
@@ -1297,8 +1320,8 @@
                 itemEn && itemAr ? `${itemEn} (${itemAr})` : (itemEn || itemAr || '---');
 
             // نوع الوحدة (كابينة / غرفة)
-            const unitIdx = parseInt(document.getElementById('inp-unit-select').value || 0);
-            const selectedUnit = cfg.units[unitIdx];
+            const unitIdx = parseInt(document.getElementById('inp-unit-select').value || 0, 10);
+            const selectedUnit = cfg.units[unitIdx] || cfg.units[0];
             const customUnitBox = document.getElementById('custom-unit-box');
             if (selectedUnit && selectedUnit.en === 'custom') {
                 customUnitBox.classList.remove('hidden');
@@ -1311,8 +1334,8 @@
             }
 
             // خط الرحلة / الإقامة
-            const routeIdx = parseInt(document.getElementById('inp-route-select').value || 0);
-            const selectedRoute = cfg.routes[routeIdx];
+            const routeIdx = parseInt(document.getElementById('inp-route-select').value || 0, 10);
+            const selectedRoute = cfg.routes[routeIdx] || cfg.routes[0];
             const customRouteBox = document.getElementById('custom-route-box');
             if (selectedRoute && selectedRoute.en === 'custom') {
                 customRouteBox.classList.remove('hidden');
@@ -1381,29 +1404,29 @@
             const bannerAr = document.getElementById('inv-banner-ar');
 
             if (status === 'confirmed') {
-                statusBox.className = 'rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-3 flex items-center justify-center gap-2.5 shadow-sm';
-                statusIconWrap.className = 'w-9 h-9 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0';
-                statusIcon.className = 'fa-solid fa-check text-lg';
-                statusAr.className = 'text-[20px] font-black text-[#15803d]';
-                statusEn.className = 'text-[13px] font-bold text-[#15803d] font-inter';
+                statusBox.className = 'rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-2.5 flex items-center justify-center gap-2.5 shadow-sm';
+                statusIconWrap.className = 'w-8 h-8 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0';
+                statusIcon.className = 'fa-solid fa-check text-base';
+                statusAr.className = 'text-[18px] font-black text-[#15803d]';
+                statusEn.className = 'text-[12.5px] font-bold text-[#15803d] font-inter';
                 statusAr.textContent = 'حجز مؤكد';
                 statusEn.textContent = 'Confirmed Booking';
                 bannerAr.textContent = 'فاتورة حجز مؤكدة';
             } else if (status === 'deposit') {
-                statusBox.className = 'rounded-2xl border-2 border-[#d97706] bg-[#fffbeb] px-3 py-3 flex items-center justify-center gap-2.5 shadow-sm';
-                statusIconWrap.className = 'w-9 h-9 rounded-full bg-[#d97706] text-white flex items-center justify-center shrink-0';
+                statusBox.className = 'rounded-2xl border-2 border-[#d97706] bg-[#fffbeb] px-3 py-2.5 flex items-center justify-center gap-2.5 shadow-sm';
+                statusIconWrap.className = 'w-8 h-8 rounded-full bg-[#d97706] text-white flex items-center justify-center shrink-0';
                 statusIcon.className = 'fa-solid fa-hand-holding-dollar text-base';
-                statusAr.className = 'text-[19px] font-black text-[#b45309]';
-                statusEn.className = 'text-[13px] font-bold text-[#b45309] font-inter';
+                statusAr.className = 'text-[18px] font-black text-[#b45309]';
+                statusEn.className = 'text-[12.5px] font-bold text-[#b45309] font-inter';
                 statusAr.textContent = 'حجز بعربون';
                 statusEn.textContent = 'Deposit Paid';
                 bannerAr.textContent = 'إيصال حجز بعربون';
             } else {
-                statusBox.className = 'rounded-2xl border-2 border-[#2563eb] bg-[#eff6ff] px-3 py-3 flex items-center justify-center gap-2.5 shadow-sm';
-                statusIconWrap.className = 'w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center shrink-0';
+                statusBox.className = 'rounded-2xl border-2 border-[#2563eb] bg-[#eff6ff] px-3 py-2.5 flex items-center justify-center gap-2.5 shadow-sm';
+                statusIconWrap.className = 'w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center shrink-0';
                 statusIcon.className = 'fa-solid fa-hourglass-half text-base';
-                statusAr.className = 'text-[19px] font-black text-[#1d4ed8]';
-                statusEn.className = 'text-[13px] font-bold text-[#1d4ed8] font-inter';
+                statusAr.className = 'text-[18px] font-black text-[#1d4ed8]';
+                statusEn.className = 'text-[12.5px] font-bold text-[#1d4ed8] font-inter';
                 statusAr.textContent = 'حجز مبدئي';
                 statusEn.textContent = 'Pending Booking';
                 bannerAr.textContent = 'عرض سعر / حجز مبدئي';
@@ -1422,14 +1445,16 @@
             const qrContainer = document.getElementById('inv-qrcode');
             qrContainer.innerHTML = '';
             try {
-                new QRCode(qrContainer, {
-                    text: text,
-                    width: 78,
-                    height: 78,
-                    colorDark: '#0b2253',
-                    colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.M
-                });
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrContainer, {
+                        text: text,
+                        width: 78,
+                        height: 78,
+                        colorDark: '#0b2253',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
             } catch (err) {
                 console.error('QR Error:', err);
             }
@@ -1443,6 +1468,7 @@
             const year = new Date().getFullYear();
             const newNo = `IT-${year}-${invoiceSequence}`;
             document.getElementById('inp-invoice-no').value = newNo;
+            persistArchive();
             updateInvoicePreview();
             showToast(`تم توليد رقم الفاتورة الجديد: ${newNo}`, 'info');
         }
@@ -1457,8 +1483,8 @@
                 clientPhone: document.getElementById('inp-client-phone').value.trim(),
                 itemEn: document.getElementById('inp-item-en').value.trim(),
                 itemAr: document.getElementById('inp-item-ar').value.trim(),
-                unitIndex: parseInt(document.getElementById('inp-unit-select').value || 0),
-                routeIndex: parseInt(document.getElementById('inp-route-select').value || 0),
+                unitIndex: parseInt(document.getElementById('inp-unit-select').value || 0, 10),
+                routeIndex: parseInt(document.getElementById('inp-route-select').value || 0, 10),
                 checkin: document.getElementById('inp-checkin').value,
                 checkout: document.getElementById('inp-checkout').value,
                 amount: parseFloat(document.getElementById('inp-amount').value) || 0,
@@ -1487,6 +1513,7 @@
                 const num = parseInt(match[1], 10);
                 if (num >= invoiceSequence) invoiceSequence = num;
             }
+            persistArchive();
             generateNextInvoiceNo();
         }
 
@@ -1694,4 +1721,70 @@
             };
             reader.readAsDataURL(file);
         }
-// ... existing code ... -->
+
+        // ---------------------------------------------------------
+        // 10. تحجيم معاينة الفاتورة تلقائياً لتناسب جميع الشاشات
+        // ---------------------------------------------------------
+        function fitInvoicePreview() {
+            const wrapper = document.getElementById('preview-wrapper');
+            const scaleBox = document.getElementById('invoice-scale-box');
+            if (!wrapper || !scaleBox) return;
+
+            const availableWidth = wrapper.clientWidth - 24;
+            const paperWidth = 794;
+            const paperHeight = 1123;
+            const scale = Math.min(1, availableWidth / paperWidth);
+
+            scaleBox.style.transform = `scale(${scale})`;
+            // ضبط ارتفاع الحاوية لمنع وجود فراغ أبيض أسفل الورقة بعد التصغير
+            scaleBox.style.height = `${Math.ceil(paperHeight * scale)}px`;
+        }
+
+        // ---------------------------------------------------------
+        // 11. تهيئة الصفحة وربط جميع الحقول بالتحديث الفوري
+        // ---------------------------------------------------------
+        function initApp() {
+            // تعيين تاريخ اليوم تلقائياً
+            const todayStr = new Date().toISOString().split('T')[0];
+            const issueDateEl = document.getElementById('inp-issue-date');
+            if (issueDateEl && !issueDateEl.value) {
+                issueDateEl.value = todayStr;
+            }
+
+            // تحديث عداد الأرشيف
+            document.getElementById('archive-count-badge').textContent = invoiceArchive.length;
+
+            // ربط كل حقول الإدخال والقوائم بالتحديث الفوري للمعاينة
+            const liveInputs = [
+                'inp-invoice-no', 'inp-issue-date', 'inp-client-name', 'inp-client-phone',
+                'inp-item-en', 'inp-item-ar', 'inp-unit-select', 'inp-route-select',
+                'inp-custom-unit-ar', 'inp-custom-unit-en', 'inp-custom-route-ar', 'inp-custom-route-en',
+                'inp-checkin', 'inp-checkout', 'inp-amount', 'inp-currency', 'inp-payment', 'inp-status',
+                'chk-show-stamp', 'chk-show-sign', 'chk-show-qr'
+            ];
+
+            liveInputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', updateInvoicePreview);
+                    el.addEventListener('change', updateInvoicePreview);
+                }
+            });
+
+            // تهيئة نوع الحجز الافتراضي وتحديث المعاينة
+            setBookingType('cruise', true);
+            fitInvoicePreview();
+
+            // إعادة التحجيم عند تغيير حجم الشاشة
+            window.addEventListener('resize', fitInvoicePreview);
+        }
+
+        // تشغيل التهيئة فور جاهزية الصفحة
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
