@@ -18,7 +18,7 @@
     <!-- مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- مكتبات التصدير والـ QR الاحترافية: html-to-image (مطابق 100% للمعاينة)، jsPDF، و qrcode-generator (دعم UTF-8 كامل) -->
+    <!-- مكتبات التصدير والـ QR الاحترافية: html-to-image، jsPDF، و qrcode-generator -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -70,6 +70,7 @@
         /* =========================================================
            تصميم ورقة الفاتورة A4 القياسية (794x1123 px)
            متوافقة 100% مع التصدير المباشر (PNG / PDF / Print)
+           ومُهيأة للعمل بـ 3 أوضاع لغوية (ثنائي / عربي فقط / إنجليزي فقط)
            ========================================================= */
         #invoice-paper {
             width: 794px;
@@ -87,6 +88,8 @@
         .inv-card-bg {
             background: linear-gradient(180deg, #f8fbff 0%, #f1f6fc 100%);
             border: 1.5px solid #163b7a;
+            border-radius: 16px;
+            border-top-left-radius: 0;
         }
 
         .inv-main-banner {
@@ -100,6 +103,8 @@
             background: linear-gradient(90deg, #0b2253 0%, #1a4796 100%);
             border-top-left-radius: 14px;
             border-top-right-radius: 22px;
+            padding-left: 20px;
+            padding-right: 28px;
         }
 
         .stamp-effect {
@@ -108,10 +113,80 @@
             transform: rotate(-6deg);
         }
 
+        /* صف تفاصيل الحجز في الوضع الافتراضي (ثنائي اللغة) */
         .inv-detail-row {
             display: grid;
             grid-template-columns: 112px 14px 1fr 14px 112px;
             align-items: center;
+        }
+
+        /* =========================================================
+           تكيّف التصميم تلقائياً مع وضع (عربي فقط - RTL)
+           ========================================================= */
+        #invoice-paper.lang-ar {
+            direction: rtl;
+        }
+        #invoice-paper.lang-ar #inv-top-decor {
+            right: auto;
+            left: 0;
+            transform: scaleX(-1);
+        }
+        #invoice-paper.lang-ar .inv-section-tab {
+            background: linear-gradient(270deg, #0b2253 0%, #1a4796 100%);
+            border-top-right-radius: 14px;
+            border-top-left-radius: 22px;
+            padding-right: 20px;
+            padding-left: 28px;
+        }
+        #invoice-paper.lang-ar .inv-card-bg {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 0;
+        }
+        #invoice-paper.lang-ar .inv-detail-row {
+            grid-template-columns: 145px 18px 1fr;
+        }
+        #invoice-paper.lang-ar .col-en-label,
+        #invoice-paper.lang-ar .col-en-colon {
+            display: none !important;
+        }
+        #invoice-paper.lang-ar .col-ar-label {
+            order: 1;
+            text-align: right;
+            font-size: 14.5px;
+        }
+        #invoice-paper.lang-ar .col-ar-colon {
+            order: 2;
+            text-align: center;
+        }
+        #invoice-paper.lang-ar .col-val {
+            order: 3;
+            text-align: right;
+            font-size: 15.5px;
+            padding-right: 6px;
+        }
+
+        /* =========================================================
+           تكيّف التصميم تلقائياً مع وضع (إنجليزي فقط - LTR)
+           ========================================================= */
+        #invoice-paper.lang-en {
+            direction: ltr;
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        #invoice-paper.lang-en .inv-detail-row {
+            grid-template-columns: 145px 18px 1fr;
+        }
+        #invoice-paper.lang-en .col-ar-label,
+        #invoice-paper.lang-en .col-ar-colon {
+            display: none !important;
+        }
+        #invoice-paper.lang-en .col-en-label {
+            text-align: left;
+            font-size: 14.5px;
+        }
+        #invoice-paper.lang-en .col-val {
+            text-align: left;
+            font-size: 15.5px;
+            padding-left: 6px;
         }
 
         .empty-placeholder {
@@ -162,19 +237,40 @@
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
     <!-- =========================================================
-         2. الشريط العلوي (Navbar)
+         2. الشريط العلوي (Navbar) + محدد لغة الفاتورة في أول الصفحة
          ========================================================= -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- الشعار والعنوان -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b2253] to-[#6d28d9] text-white flex items-center justify-center shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b2253] to-[#6d28d9] text-white flex items-center justify-center shadow-md shrink-0">
                     <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
                 </div>
                 <div>
                     <h1 class="text-base sm:text-lg font-extrabold text-[#0b2253] leading-tight">Infinity Travel — نظام الفواتير</h1>
-                    <p class="text-xs text-slate-500 font-medium">الإصدار النهائي الذكي • تصدير فائق الدقة وترقيم تلقائي</p>
+                    <p class="text-xs text-slate-500 font-medium">الإصدار النهائي الذكي • متعدد اللغات وترقيم تلقائي</p>
                 </div>
+            </div>
+
+            <!-- محدد لغة الفاتورة الرئيسي في أول الصفحة -->
+            <div class="flex items-center gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/90 shadow-inner">
+                <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-extrabold text-slate-500 px-2">
+                    <i class="fa-solid fa-language text-blue-700 text-sm"></i>
+                    <span>لغة الفاتورة:</span>
+                </span>
+                <button type="button" id="btn-lang-ar" onclick="setInvoiceLanguage('ar')"
+                    class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0b2253]">
+                    <span>عربي فقط</span>
+                </button>
+                <button type="button" id="btn-lang-en" onclick="setInvoiceLanguage('en')"
+                    class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0b2253] font-inter">
+                    <span>English Only</span>
+                </button>
+                <button type="button" id="btn-lang-bilingual" onclick="setInvoiceLanguage('bilingual')"
+                    class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-[#0b2253] text-white shadow-sm">
+                    <i class="fa-solid fa-globe text-cyan-300 text-[11px]"></i>
+                    <span>اللغتين معاً</span>
+                </button>
             </div>
 
             <!-- أزرار سريعة ومعلومات الموظف -->
@@ -186,7 +282,7 @@
                 </button>
 
                 <div id="db-status-badge"
-                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600">
+                    class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600">
                     <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                     <span>جاري الاتصال...</span>
                 </div>
@@ -249,8 +345,17 @@
                     <div id="readiness-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
                 </div>
 
+                <!-- تنبيه ذكي يوضح وضع اللغة المختار -->
+                <div id="lang-mode-hint" class="flex items-center justify-between gap-2 bg-blue-50/80 border border-blue-100 rounded-xl px-3 py-1.5 text-[11px] font-bold text-blue-900">
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-blue-600"></i>
+                        <span id="lang-mode-hint-text">الوضع الحالي: ثنائي اللغة (عربي + إنجليزي معاً)</span>
+                    </span>
+                    <span id="lang-mode-badge" class="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-blue-800 text-[10px] font-extrabold">AR + EN</span>
+                </div>
+
                 <!-- نوع الحجز -->
-                <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="grid grid-cols-3 gap-2 pt-0.5">
                     <button type="button" onclick="setBookingType('cruise')" id="btn-type-cruise"
                         class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-[#0b2253] text-white border-[#0b2253] shadow-md">
                         <i class="fa-solid fa-ship"></i>
@@ -329,15 +434,15 @@
                     <div id="quick-presets-container" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
-                <!-- اسم المركب / الفندق / الرحلة -->
+                <!-- اسم المركب / الفندق / الرحلة (تُبرز الخانة المناسبة للغة المختارة تلقائياً) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
+                    <div id="wrap-inp-item-en" class="transition-all">
                         <label id="lbl-inp-item-en" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (إنجليزي)</label>
                         <input type="text" id="inp-item-en" value="" dir="ltr"
                             placeholder="e.g. Jazz Crown Prince"
                             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold placeholder:font-normal placeholder:text-slate-400">
                     </div>
-                    <div>
+                    <div id="wrap-inp-item-ar" class="transition-all">
                         <label id="lbl-inp-item-ar" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (عربي)</label>
                         <input type="text" id="inp-item-ar" value=""
                             placeholder="مثال: جاز كروان برنس"
@@ -513,7 +618,7 @@
                             <span>مسار أو رابط اللوجو الحقيقي على الموقع:</span>
                         </div>
                         <p class="text-[11px] text-slate-600 leading-relaxed">
-                            ضع صورة اللوجو باسم <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-bold text-blue-800" dir="ltr">inv-portal/logo.png</code> بجانب ملف الصفحة على استضافتك ليظهر تلقائياً، أو اكتب مسار/رابط الصورة هنا:
+                            ضع صورة اللوجو باسم <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-bold text-blue-800" dir="ltr">logo.png</code> بجانب ملف الصفحة على استضافتك ليظهر تلقائياً، أو اكتب مسار/رابط الصورة هنا:
                         </p>
                         <div class="flex gap-2">
                             <input type="text" id="inp-logo-url" dir="ltr" placeholder="logo.png أو https://yoursite.com/logo.png"
@@ -627,10 +732,10 @@
                     <!-- =========================================================
                          قالب الفاتورة الرسمي (A4: 794px × 1123px)
                          ========================================================= -->
-                    <div id="invoice-paper">
+                    <div id="invoice-paper" class="lang-bilingual">
 
-                        <!-- الزخرفة العلوية اليمنى -->
-                        <svg class="absolute top-0 right-0 w-[235px] h-[125px] pointer-events-none" viewBox="0 0 240 130" fill="none">
+                        <!-- الزخرفة العلوية (تنعكس تلقائياً في وضع العربي فقط) -->
+                        <svg id="inv-top-decor" class="absolute top-0 right-0 w-[235px] h-[125px] pointer-events-none" viewBox="0 0 240 130" fill="none">
                             <path d="M25 0 C95 10, 175 45, 240 120 L240 0 Z" fill="url(#topPurpleGrad)"/>
                             <path d="M75 0 C135 12, 195 45, 240 96 L240 0 Z" fill="#0b2253"/>
                             <defs>
@@ -660,8 +765,8 @@
                             <!-- 1. الترويسة (Header) -->
                             <div>
                                 <div class="flex items-center justify-between gap-4 pb-1.5">
-                                    <!-- اللوجو يسار (يستبدل تلقائياً بـ logo.png عند توفره) -->
-                                    <div class="w-[225px] h-[118px] flex items-center justify-center" id="inv-logo-container">
+                                    <!-- اللوجو -->
+                                    <div class="w-[225px] h-[118px] flex items-center justify-center shrink-0" id="inv-logo-container">
                                         <svg viewBox="0 0 320 205" class="w-[198px] h-auto" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
                                                 <linearGradient id="infLoopGrad" x1="40" y1="85" x2="265" y2="115" gradientUnits="userSpaceOnUse">
@@ -723,15 +828,15 @@
                                     </div>
 
                                     <!-- الفاصل العمودي -->
-                                    <div class="w-[2px] h-[84px] bg-[#0b2253]/80 rounded-full"></div>
+                                    <div class="w-[2px] h-[84px] bg-[#0b2253]/80 rounded-full shrink-0"></div>
 
-                                    <!-- بيانات التواصل يمين -->
-                                    <div class="flex-1 pl-2 space-y-2">
+                                    <!-- بيانات التواصل -->
+                                    <div class="flex-1 px-2 space-y-2">
                                         <div class="flex items-center gap-3">
                                             <div class="w-8 h-8 rounded-full bg-[#0b2253] text-white flex items-center justify-center shrink-0 shadow-sm">
                                                 <i class="fa-solid fa-phone text-xs"></i>
                                             </div>
-                                            <div class="text-[20px] font-extrabold text-[#0b2253] tracking-tight font-inter">
+                                            <div class="text-[20px] font-extrabold text-[#0b2253] tracking-tight font-inter" dir="ltr">
                                                 01042959931 – 01233316877
                                             </div>
                                         </div>
@@ -740,10 +845,10 @@
                                                 <i class="fa-solid fa-location-dot text-xs"></i>
                                             </div>
                                             <div class="leading-snug">
-                                                <div class="text-[16px] font-extrabold text-[#0b2253]" dir="rtl" style="text-align: left;">
+                                                <div id="inv-addr-ar" class="text-[16px] font-extrabold text-[#0b2253]" dir="rtl">
                                                     الغردقة – شارع مجمع البنوك – منطقة مبارك 2
                                                 </div>
-                                                <div class="text-[12.5px] font-bold text-[#0b2253]/90 font-inter">
+                                                <div id="inv-addr-en" class="text-[12.5px] font-bold text-[#0b2253]/90 font-inter" dir="ltr">
                                                     Hurghada – Banks Complex Street – Mubarak 2 Area
                                                 </div>
                                             </div>
@@ -756,43 +861,43 @@
 
                             <!-- 2. شريط عنوان الفاتورة -->
                             <div class="flex items-center justify-center my-0.5">
-                                <div class="flex-1 h-[5px] bg-gradient-to-l from-[#7e22ce] to-transparent rounded-full mr-3"></div>
-                                <div id="inv-title-banner" class="inv-main-banner px-10 py-1.5 text-center text-white min-w-[350px]">
+                                <div class="flex-1 h-[5px] bg-gradient-to-l from-[#7e22ce] to-transparent rounded-full mx-3"></div>
+                                <div id="inv-title-banner" class="inv-main-banner px-10 py-2 text-center text-white min-w-[350px]">
                                     <div id="inv-banner-ar" class="text-[23px] font-black leading-snug">فاتورة حجز مؤكدة</div>
                                     <div id="inv-banner-en" class="text-[14.5px] font-bold tracking-wide font-inter -mt-0.5">Booking Invoice</div>
                                 </div>
-                                <div class="flex-1 h-[5px] bg-gradient-to-r from-[#7e22ce] to-transparent rounded-full ml-3"></div>
+                                <div class="flex-1 h-[5px] bg-gradient-to-r from-[#7e22ce] to-transparent rounded-full mx-3"></div>
                             </div>
 
                             <!-- 3. شريط رقم الفاتورة وتاريخ الإصدار -->
                             <div class="flex items-center justify-between my-1">
-                                <div class="bg-[#eef4fb] border border-[#93b4e0] rounded-xl px-4 py-1 flex items-center gap-2 text-[14px] font-extrabold text-[#0b2253] font-inter shadow-sm">
-                                    <span>Invoice No. :</span>
-                                    <span id="out-invoice-no" class="text-[#0b2253] tracking-wide">IT-2026-1291</span>
+                                <div class="bg-[#eef4fb] border border-[#93b4e0] rounded-xl px-4 py-1 flex items-center gap-2 text-[14px] font-extrabold text-[#0b2253] shadow-sm">
+                                    <span id="out-lbl-invno">Invoice No. :</span>
+                                    <span id="out-invoice-no" class="text-[#0b2253] tracking-wide font-inter" dir="ltr">IT-2026-1291</span>
                                 </div>
 
-                                <div class="bg-[#eef4fb] border border-[#93b4e0] rounded-xl px-4 py-1 flex items-center gap-2 text-[14px] font-bold text-[#0b2253] font-inter shadow-sm">
+                                <div class="bg-[#eef4fb] border border-[#93b4e0] rounded-xl px-4 py-1 flex items-center gap-2 text-[14px] font-bold text-[#0b2253] shadow-sm">
                                     <i class="fa-regular fa-calendar-days text-[#0b2253] text-sm"></i>
-                                    <span>Date : <strong id="out-issue-date" class="font-extrabold">—</strong></span>
+                                    <span><span id="out-lbl-date">Date :</span> <strong id="out-issue-date" class="font-extrabold">—</strong></span>
                                 </div>
                             </div>
 
                             <!-- 4. قسم بيانات العميل -->
                             <div>
-                                <div class="inv-section-tab inline-flex items-center gap-2 px-5 py-1.5 text-white text-[14px] font-extrabold pr-7 leading-none">
+                                <div class="inv-section-tab inline-flex items-center gap-2 py-1.5 text-white text-[14px] font-extrabold leading-none">
                                     <i class="fa-solid fa-user text-xs"></i>
-                                    <span dir="rtl">بيانات العميل</span>
-                                    <span class="opacity-70">/</span>
-                                    <span class="font-inter">Client Details</span>
+                                    <span id="tab-client-ar" dir="rtl">بيانات العميل</span>
+                                    <span id="tab-client-sep" class="opacity-70">/</span>
+                                    <span id="tab-client-en" class="font-inter">Client Details</span>
                                 </div>
-                                <div class="inv-card-bg rounded-2xl rounded-tl-none px-5 py-1 shadow-sm">
+                                <div class="inv-card-bg px-5 py-1 shadow-sm">
                                     <div class="grid grid-cols-12 items-center py-1 border-b border-blue-200/80">
-                                        <div class="col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter">Name</div>
+                                        <div id="out-lbl-client-name" class="col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter">Name</div>
                                         <div class="col-span-1 text-center font-extrabold text-base">:</div>
-                                        <div id="out-client-name" class="col-span-8 text-[18px] font-black text-[#0b2253] text-left" dir="rtl" style="text-align: left;">—</div>
+                                        <div id="out-client-name" class="col-span-8 text-[18px] font-black text-[#0b2253]">—</div>
                                     </div>
                                     <div class="grid grid-cols-12 items-center py-1">
-                                        <div class="col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter">Phone</div>
+                                        <div id="out-lbl-client-phone" class="col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter">Phone</div>
                                         <div class="col-span-1 text-center font-extrabold text-base">:</div>
                                         <div id="out-client-phone" class="col-span-8 text-[17px] font-extrabold text-[#0b2253] font-inter tracking-wide">—</div>
                                     </div>
@@ -801,67 +906,67 @@
 
                             <!-- 5. قسم تفاصيل الحجز -->
                             <div class="mt-1">
-                                <div class="inv-section-tab inline-flex items-center gap-2 px-5 py-1.5 text-white text-[14px] font-extrabold pr-7 leading-none">
+                                <div class="inv-section-tab inline-flex items-center gap-2 py-1.5 text-white text-[14px] font-extrabold leading-none">
                                     <i id="inv-details-icon" class="fa-solid fa-ship text-xs"></i>
-                                    <span dir="rtl">تفاصيل الحجز</span>
-                                    <span class="opacity-70">/</span>
-                                    <span class="font-inter">Booking Details</span>
+                                    <span id="tab-details-ar" dir="rtl">تفاصيل الحجز</span>
+                                    <span id="tab-details-sep" class="opacity-70">/</span>
+                                    <span id="tab-details-en" class="font-inter">Booking Details</span>
                                 </div>
-                                <div class="inv-card-bg rounded-2xl rounded-tl-none px-4 py-1 shadow-sm text-[13.5px]">
+                                <div class="inv-card-bg px-4 py-1 shadow-sm text-[13.5px]">
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div id="out-lbl-item-en" class="font-extrabold text-[#0b2253] font-inter">Cruise Name</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-item-val" class="text-center font-black text-[#0b2253] text-[14.5px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-lbl-item-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">اسم النايل كروز</div>
+                                        <div id="out-lbl-item-en" class="col-en-label font-extrabold text-[#0b2253] font-inter">Cruise Name</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-item-val" class="col-val text-center font-black text-[#0b2253] text-[14.5px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div id="out-lbl-item-ar" class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">اسم النايل كروز</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div id="out-lbl-unit-en" class="font-extrabold text-[#0b2253] font-inter">Cabin Type</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-unit-val" class="text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-lbl-unit-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">نوع الكابينة</div>
+                                        <div id="out-lbl-unit-en" class="col-en-label font-extrabold text-[#0b2253] font-inter">Cabin Type</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-unit-val" class="col-val text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div id="out-lbl-unit-ar" class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">نوع الكابينة</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div id="out-lbl-route-en" class="font-extrabold text-[#0b2253] font-inter">Route</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-route-val" class="text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-lbl-route-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">خط الرحلة</div>
+                                        <div id="out-lbl-route-en" class="col-en-label font-extrabold text-[#0b2253] font-inter">Route</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-route-val" class="col-val text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div id="out-lbl-route-ar" class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">خط الرحلة</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div class="font-extrabold text-[#0b2253] font-inter">Guests</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-guests-val" class="text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">عدد الأفراد</div>
+                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Guests</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-guests-val" class="col-val text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">عدد الأفراد</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div class="font-extrabold text-[#0b2253] font-inter">Duration</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-duration-val" class="text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">مدة الرحلة</div>
+                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Duration</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-duration-val" class="col-val text-center font-extrabold text-[#0b2253] text-[14px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">مدة الرحلة</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
-                                        <div class="font-extrabold text-[#0b2253] font-inter">Check-in</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-checkin-val" class="text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الدخول</div>
+                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Check-in</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-checkin-val" class="col-val text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الدخول</div>
                                     </div>
 
                                     <div class="inv-detail-row py-1.5">
-                                        <div class="font-extrabold text-[#0b2253] font-inter">Check-out</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div id="out-checkout-val" class="text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
-                                        <div class="text-center font-extrabold">:</div>
-                                        <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الخروج</div>
+                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Check-out</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-checkout-val" class="col-val text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الخروج</div>
                                     </div>
                                 </div>
                             </div>
@@ -871,19 +976,19 @@
                                 <div class="col-span-5 rounded-2xl border-2 border-[#0b2253] overflow-hidden shadow-sm bg-white">
                                     <div class="bg-gradient-to-r from-[#0b2253] to-[#1a4796] text-white px-4 py-1.5 flex items-center justify-center gap-2 text-[13.5px] font-extrabold leading-none">
                                         <i class="fa-solid fa-coins text-blue-200"></i>
-                                        <span dir="rtl">الإجمالي</span>
-                                        <span class="opacity-70">/</span>
-                                        <span class="font-inter">Total Amount</span>
+                                        <span id="lbl-total-ar" dir="rtl">الإجمالي</span>
+                                        <span id="lbl-total-sep" class="opacity-70">/</span>
+                                        <span id="lbl-total-en" class="font-inter">Total Amount</span>
                                     </div>
                                     <div class="py-2 text-center">
-                                        <span id="out-total-amount" class="text-[26px] font-black text-[#0b2253] font-inter tracking-tight leading-none">0 EGP</span>
+                                        <span id="out-total-amount" class="text-[26px] font-black text-[#0b2253] font-inter tracking-tight leading-none" dir="ltr">0 EGP</span>
                                     </div>
                                 </div>
 
                                 <div class="col-span-3 flex flex-col items-center justify-center border-x-2 border-[#0b2253]/25 px-2 py-0.5">
-                                    <div class="text-[13.5px] font-black text-[#0b2253] leading-tight">طريقة الدفع</div>
-                                    <div class="text-[11px] font-bold text-[#0b2253]/85 font-inter mb-1.5">Payment Method</div>
-                                    <div id="out-payment-badge" class="w-full flex justify-center"></div>
+                                    <div id="lbl-pay-ar" class="text-[13.5px] font-black text-[#0b2253] leading-tight">طريقة الدفع</div>
+                                    <div id="lbl-pay-en" class="text-[11px] font-bold text-[#0b2253]/85 font-inter mb-1.5">Payment Method</div>
+                                    <div id="out-payment-badge" class="w-full flex justify-center mt-0.5"></div>
                                 </div>
 
                                 <div class="col-span-4">
@@ -900,20 +1005,20 @@
                             </div>
 
                             <!-- 7. شريط الشكر -->
-                            <div class="mt-1.5 bg-[#f1f5f9] rounded-2xl py-1.5 px-5 flex items-center justify-between border border-slate-200/80">
-                                <div class="w-12 h-[4px] bg-gradient-to-l from-[#7e22ce] to-transparent rounded-full"></div>
-                                <div class="text-center leading-snug">
-                                    <div class="text-[14.5px] font-black text-[#0b2253]" dir="rtl">شكرًا لاختياركم Infinity Travel .. ونتمنى لكم رحلة سعيدة</div>
-                                    <div class="text-[12px] font-bold text-[#0b2253]/85 font-inter">Thank you for choosing Infinity Travel .. We wish you a pleasant trip</div>
+                            <div class="mt-1.5 bg-[#f1f5f9] rounded-2xl py-2 px-5 flex items-center justify-between border border-slate-200/80">
+                                <div class="w-12 h-[4px] bg-gradient-to-l from-[#7e22ce] to-transparent rounded-full shrink-0"></div>
+                                <div class="text-center leading-snug px-2">
+                                    <div id="inv-thanks-ar" class="text-[14.5px] font-black text-[#0b2253]" dir="rtl">شكرًا لاختياركم Infinity Travel .. ونتمنى لكم رحلة سعيدة</div>
+                                    <div id="inv-thanks-en" class="text-[12px] font-bold text-[#0b2253]/85 font-inter" dir="ltr">Thank you for choosing Infinity Travel .. We wish you a pleasant trip</div>
                                 </div>
-                                <div class="w-12 h-[4px] bg-gradient-to-r from-[#7e22ce] to-transparent rounded-full"></div>
+                                <div class="w-12 h-[4px] bg-gradient-to-r from-[#7e22ce] to-transparent rounded-full shrink-0"></div>
                             </div>
 
                             <!-- 8. التذييل (إمضاء + ختم دائري متناسق + QR) -->
                             <div class="grid grid-cols-12 items-center mt-1 pt-0.5">
                                 <div class="col-span-4 flex flex-col items-center justify-center">
-                                    <div class="text-[15px] font-black text-[#0b2253] leading-tight">مدير الشركة</div>
-                                    <div class="text-[12px] font-bold text-[#0b2253]/85 font-inter mb-1">Managing Director</div>
+                                    <div id="lbl-dir-ar" class="text-[15px] font-black text-[#0b2253] leading-tight">مدير الشركة</div>
+                                    <div id="lbl-dir-en" class="text-[12px] font-bold text-[#0b2253]/85 font-inter mb-1">Managing Director</div>
                                     <div id="inv-sign-container" class="h-[54px] flex items-center justify-center">
                                         <svg viewBox="0 0 210 75" class="w-[150px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M18 52 C28 32, 62 12, 84 15 C96 17, 74 44, 52 54 C36 60, 22 57, 36 45 C58 26, 98 10, 102 18 C105 26, 75 56, 68 68 C65 73, 82 42, 96 34 C104 30, 102 44, 110 42 C116 40, 120 32, 126 36 C130 39, 134 33, 142 36 C149 39, 148 52, 141 55 C135 58, 138 42, 152 38 C166 34, 185 30, 200 28"
@@ -931,26 +1036,17 @@
                                                 <path id="stampTopArc" d="M 27,100 A 73,73 0 1,1 173,100"/>
                                                 <path id="stampBottomArc" d="M 24,104 A 76,76 0 0,0 176,104"/>
                                             </defs>
-                                            <!-- الإطارات الدائرية النظيفة -->
                                             <circle cx="100" cy="100" r="93" fill="none" stroke="#1d4ed8" stroke-width="3.6"/>
                                             <circle cx="100" cy="100" r="87" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
                                             <circle cx="100" cy="100" r="57" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-
-                                            <!-- النص العلوي العربي -->
                                             <text fill="#1d4ed8" font-family="Cairo, sans-serif" font-weight="900" font-size="18.5">
                                                 <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">إنفينيتي ترافيل</textPath>
                                             </text>
-
-                                            <!-- النجمتان الجانبيتان -->
                                             <text x="27" y="106" fill="#1d4ed8" font-size="14" text-anchor="middle">★</text>
                                             <text x="173" y="106" fill="#1d4ed8" font-size="14" text-anchor="middle">★</text>
-
-                                            <!-- النص السفلي الإنجليزي -->
                                             <text fill="#1d4ed8" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.4">
                                                 <textPath href="#stampBottomArc" startOffset="50%" text-anchor="middle">C.R. 143872 - Hurghada</textPath>
                                             </text>
-
-                                            <!-- رمز اللانهاية المغلق والمتناسق أعلى الاسم بدون أي تداخل -->
                                             <path d="M 100,82 C 91,68 70,68 70,82 C 70,96 91,96 100,82 C 109,68 130,68 130,82 C 130,96 109,96 100,82 Z"
                                                   fill="none" stroke="#1d4ed8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
                                             <text x="100" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="19" fill="#1d4ed8" letter-spacing="-0.3">infinity</text>
@@ -964,10 +1060,10 @@
                                     <div class="p-1.5 bg-white border-2 border-[#0b2253]/25 rounded-xl shadow-sm flex items-center justify-center w-[84px] h-[84px]">
                                         <div id="inv-qrcode" class="w-[72px] h-[72px] flex items-center justify-center"></div>
                                     </div>
-                                    <div class="text-[10px] font-extrabold text-[#0b2253]/80 mt-0.5 text-center font-inter">
+                                    <div id="lbl-qr-en" class="text-[10px] font-extrabold text-[#0b2253]/80 mt-0.5 text-center font-inter">
                                         Scan to Verify Invoice
                                     </div>
-                                    <div class="text-[9.5px] font-bold text-[#0b2253]/70">امسح للتحقق من الفاتورة</div>
+                                    <div id="lbl-qr-ar" class="text-[9.5px] font-bold text-[#0b2253]/70">امسح للتحقق من الفاتورة</div>
                                 </div>
                             </div>
 
@@ -1031,13 +1127,12 @@
          ========================================================= -->
     <script>
         // =========================================================
-        // إعدادات الصور الرسمية للشركة (ضع الصور بجانب هذا الملف أو ضع رابطها الكامل)
-        // إذا لم تكن الصورة موجودة، يظهر التصميم الافتراضي تلقائياً بدون أي خطأ
+        // إعدادات الصور الرسمية للشركة
         // =========================================================
         const COMPANY_ASSETS_CONFIG = {
-            logoUrl: 'logo.png',        // ضع ملف اللوجو الحقيقي باسم logo.png بجانب ملف الصفحة (أو رابط مباشر)
-            stampUrl: 'stamp.png',      // اختياري: ضع صورة الختم المفرغة باسم stamp.png بجانب الملف
-            signatureUrl: 'sign.png'    // اختياري: ضع صورة الإمضاء المفرغة باسم sign.png بجانب الملف
+            logoUrl: 'logo.png',
+            stampUrl: 'stamp.png',
+            signatureUrl: 'sign.png'
         };
 
         // رابط Google Apps Script Web App المرتبط بشيت فواتير Infinity Travel
@@ -1143,8 +1238,16 @@
         const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const EN_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+        const CURRENCY_AR_MAP = {
+            EGP: 'ج.م',
+            USD: 'دولار',
+            EUR: 'يورو',
+            SAR: 'ريال'
+        };
+
         // حالة التطبيق
         let currentBookingType = 'cruise';
+        let currentInvoiceLang = 'bilingual'; // 'ar' | 'en' | 'bilingual'
         let lastSavedSequence = 1290;
         let currentStaff = 'موظف الحجز';
         let lastFormSnapshot = null;
@@ -1154,7 +1257,173 @@
         const DEFAULT_SVGS = { logo: '', stamp: '', signature: '' };
 
         // ---------------------------------------------------------
-        // 2. دوال مساعدة لعزل النصوص ثنائية اللغة
+        // 2. نظام تبديل لغة الفاتورة الذكي (عربي / إنجليزي / ثنائي)
+        // ---------------------------------------------------------
+        function setInvoiceLanguage(lang, notify = false) {
+            if (!['ar', 'en', 'bilingual'].includes(lang)) return;
+            currentInvoiceLang = lang;
+
+            try {
+                localStorage.setItem('it_invoice_lang', lang);
+            } catch (e) {}
+
+            // 1) تحديث أزرار شريط اللغة العلوي
+            const langBtns = {
+                ar: document.getElementById('btn-lang-ar'),
+                en: document.getElementById('btn-lang-en'),
+                bilingual: document.getElementById('btn-lang-bilingual')
+            };
+
+            Object.entries(langBtns).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === lang) {
+                    btn.className = 'lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-[#0b2253] text-white shadow-sm' + (key === 'en' ? ' font-inter' : '');
+                } else {
+                    btn.className = 'lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0b2253] hover:bg-white/70' + (key === 'en' ? ' font-inter' : '');
+                }
+            });
+
+            // 2) تحديث شريط التوضيح وحقول الإدخال (إبراز اللغة المختارة)
+            const hintText = document.getElementById('lang-mode-hint-text');
+            const hintBadge = document.getElementById('lang-mode-badge');
+            const wrapEn = document.getElementById('wrap-inp-item-en');
+            const wrapAr = document.getElementById('wrap-inp-item-ar');
+
+            if (lang === 'ar') {
+                if (hintText) hintText.textContent = 'الوضع الحالي: فاتورة عربية بالكامل (اتجاه من اليمين لليسار RTL)';
+                if (hintBadge) hintBadge.textContent = 'عربي فقط';
+                if (wrapAr) wrapAr.className = 'transition-all order-1 sm:col-span-1';
+                if (wrapEn) wrapEn.className = 'transition-all order-2 opacity-60 focus-within:opacity-100';
+            } else if (lang === 'en') {
+                if (hintText) hintText.textContent = 'الوضع الحالي: فاتورة إنجليزية بالكامل (اتجاه من اليسار لليمين LTR)';
+                if (hintBadge) hintBadge.textContent = 'English Only';
+                if (wrapEn) wrapEn.className = 'transition-all order-1 sm:col-span-1';
+                if (wrapAr) wrapAr.className = 'transition-all order-2 opacity-60 focus-within:opacity-100';
+            } else {
+                if (hintText) hintText.textContent = 'الوضع الحالي: ثنائي اللغة (عربي + إنجليزي معاً)';
+                if (hintBadge) hintBadge.textContent = 'AR + EN';
+                if (wrapEn) wrapEn.className = 'transition-all';
+                if (wrapAr) wrapAr.className = 'transition-all';
+            }
+
+            // 3) تطبيق تنسيق الورقة (RTL / LTR / Bilingual)
+            const paper = document.getElementById('invoice-paper');
+            if (paper) {
+                paper.classList.remove('lang-ar', 'lang-en', 'lang-bilingual');
+                paper.classList.add(`lang-${lang}`);
+            }
+
+            applyStaticLanguageVisibility(lang);
+            updateInvoicePreview();
+
+            if (notify) {
+                const labels = { ar: 'عربي فقط', en: 'English Only', bilingual: 'اللغتين معاً' };
+                showToast(`تم تحويل الفاتورة إلى وضع: ${labels[lang]}`, 'info');
+            }
+        }
+
+        function applyStaticLanguageVisibility(lang) {
+            const isAr = lang === 'ar';
+            const isEn = lang === 'en';
+            const isBi = lang === 'bilingual';
+
+            const show = (id, visible) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = visible ? '' : 'none';
+            };
+
+            // العنوان في الترويسة
+            show('inv-addr-ar', isAr || isBi);
+            show('inv-addr-en', isEn || isBi);
+            const addrAr = document.getElementById('inv-addr-ar');
+            if (addrAr) addrAr.style.textAlign = isAr ? 'right' : 'left';
+
+            // البانر الرئيسي
+            show('inv-banner-ar', isAr || isBi);
+            show('inv-banner-en', isEn || isBi);
+            const bannerEn = document.getElementById('inv-banner-en');
+            if (bannerEn) {
+                bannerEn.className = isEn
+                    ? 'text-[22px] font-black tracking-wide font-inter py-0.5'
+                    : 'text-[14.5px] font-bold tracking-wide font-inter -mt-0.5';
+            }
+
+            // شريط رقم الفاتورة والتاريخ
+            document.getElementById('out-lbl-invno').textContent = isAr ? 'رقم الفاتورة :' : 'Invoice No. :';
+            document.getElementById('out-lbl-date').textContent = isAr ? 'التاريخ :' : 'Date :';
+
+            // عناوين الأقسام
+            show('tab-client-ar', isAr || isBi);
+            show('tab-client-sep', isBi);
+            show('tab-client-en', isEn || isBi);
+
+            show('tab-details-ar', isAr || isBi);
+            show('tab-details-sep', isBi);
+            show('tab-details-en', isEn || isBi);
+
+            // تسميات بيانات العميل ومحاذاة القيم
+            const lblClientName = document.getElementById('out-lbl-client-name');
+            const lblClientPhone = document.getElementById('out-lbl-client-phone');
+            const outClientName = document.getElementById('out-client-name');
+            const outClientPhone = document.getElementById('out-client-phone');
+
+            if (isAr) {
+                lblClientName.textContent = 'الاسم';
+                lblClientName.className = 'col-span-3 text-[15px] font-extrabold text-[#0b2253]';
+                lblClientPhone.textContent = 'رقم الهاتف';
+                lblClientPhone.className = 'col-span-3 text-[15px] font-extrabold text-[#0b2253]';
+                outClientName.style.textAlign = 'right';
+                outClientName.dir = 'rtl';
+                outClientPhone.style.textAlign = 'right';
+                outClientPhone.dir = 'ltr';
+            } else {
+                lblClientName.textContent = 'Name';
+                lblClientName.className = 'col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter';
+                lblClientPhone.textContent = 'Phone';
+                lblClientPhone.className = 'col-span-3 text-[15px] font-extrabold text-[#0b2253] font-inter';
+                outClientName.style.textAlign = 'left';
+                outClientName.dir = isEn ? 'ltr' : 'rtl';
+                outClientPhone.style.textAlign = 'left';
+                outClientPhone.dir = 'ltr';
+            }
+
+            // الإجمالي وطريقة الدفع وحالة الحجز
+            show('lbl-total-ar', isAr || isBi);
+            show('lbl-total-sep', isBi);
+            show('lbl-total-en', isEn || isBi);
+
+            show('lbl-pay-ar', isAr || isBi);
+            show('lbl-pay-en', isEn || isBi);
+
+            show('out-status-ar', isAr || isBi);
+            show('out-status-en', isEn || isBi);
+
+            // شريط الشكر
+            show('inv-thanks-ar', isAr || isBi);
+            show('inv-thanks-en', isEn || isBi);
+            const thanksEn = document.getElementById('inv-thanks-en');
+            if (thanksEn) {
+                thanksEn.className = isEn
+                    ? 'text-[14px] font-extrabold text-[#0b2253] font-inter'
+                    : 'text-[12px] font-bold text-[#0b2253]/85 font-inter';
+            }
+
+            // التذييل: مدير الشركة + QR
+            show('lbl-dir-ar', isAr || isBi);
+            show('lbl-dir-en', isEn || isBi);
+            const lblDirEn = document.getElementById('lbl-dir-en');
+            if (lblDirEn) {
+                lblDirEn.className = isEn
+                    ? 'text-[14.5px] font-black text-[#0b2253] font-inter mb-1'
+                    : 'text-[12px] font-bold text-[#0b2253]/85 font-inter mb-1';
+            }
+
+            show('lbl-qr-en', isEn || isBi);
+            show('lbl-qr-ar', isAr || isBi);
+        }
+
+        // ---------------------------------------------------------
+        // 3. دوال مساعدة لعزل وتنسيق النصوص حسب اللغة المختارة
         // ---------------------------------------------------------
         function escapeHtml(str) {
             return String(str || '')
@@ -1164,10 +1433,25 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function formatBilingualHTML(arText, enText, enFirst = false) {
+        function formatLocalizedHTML(arText, enText, enFirstInBilingual = false) {
             const ar = (arText || '').trim();
             const en = (enText || '').trim();
+
             if (!ar && !en) return '—';
+
+            // وضع عربي فقط: يعرض العربي، وإن لم يوجد يعرض الإنجليزي كبديل ذكي
+            if (currentInvoiceLang === 'ar') {
+                if (ar) return `<span dir="rtl" class="inline-block">${escapeHtml(ar)}</span>`;
+                return `<span dir="ltr" class="inline-block font-inter">${escapeHtml(en)}</span>`;
+            }
+
+            // وضع إنجليزي فقط: يعرض الإنجليزي، وإن لم يوجد يعرض العربي كبديل ذكي
+            if (currentInvoiceLang === 'en') {
+                if (en) return `<span dir="ltr" class="inline-block font-inter">${escapeHtml(en)}</span>`;
+                return `<span dir="rtl" class="inline-block">${escapeHtml(ar)}</span>`;
+            }
+
+            // وضع ثنائي اللغة
             if (ar && !en) return `<span dir="rtl" class="inline-block">${escapeHtml(ar)}</span>`;
             if (!ar && en) return `<span dir="ltr" class="inline-block font-inter">${escapeHtml(en)}</span>`;
 
@@ -1175,11 +1459,11 @@
             const enSpan = `<span dir="ltr" class="inline-block font-inter">${escapeHtml(en)}</span>`;
             const sep = `<span class="mx-1.5 text-blue-400 font-normal">|</span>`;
 
-            return enFirst ? `${enSpan}${sep}${arSpan}` : `${arSpan}${sep}${enSpan}`;
+            return enFirstInBilingual ? `${enSpan}${sep}${arSpan}` : `${arSpan}${sep}${enSpan}`;
         }
 
         // ---------------------------------------------------------
-        // 3. نظام الإشعارات الأنيق (Toast)
+        // 4. نظام الإشعارات الأنيق (Toast)
         // ---------------------------------------------------------
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -1214,11 +1498,11 @@
         }
 
         // ---------------------------------------------------------
-        // 4. نظام تحميل وحفظ اللوجو الحقيقي والختم والإمضاء
+        // 5. نظام تحميل وحفظ اللوجو الحقيقي والختم والإمضاء
         // ---------------------------------------------------------
         function renderAssetImage(target, src, onFailFallback = true) {
             const map = {
-                logo: { id: 'inv-logo-container', cls: 'max-w-[215px] max-h-[130px] w-auto h-auto object-contain' },
+                logo: { id: 'inv-logo-container', cls: 'max-w-[215px] max-h-[118px] w-auto h-auto object-contain' },
                 stamp: { id: 'inv-stamp-container', cls: 'w-[134px] h-[134px] object-contain' },
                 signature: { id: 'inv-sign-container', cls: 'max-w-[160px] max-h-[54px] object-contain' }
             };
@@ -1227,7 +1511,6 @@
             if (!container || !src) return;
 
             const img = document.createElement('img');
-            // إضافة crossOrigin فقط للروابط الخارجية حتى لا يتعطل التصدير
             if (/^https?:\/\//i.test(src)) {
                 img.crossOrigin = 'anonymous';
             }
@@ -1247,7 +1530,6 @@
         }
 
         function initCompanyAssets() {
-            // حفظ نسخ الـ SVG الافتراضية للرجوع إليها إذا لم توجد صور مخصصة
             DEFAULT_SVGS.logo = document.getElementById('inv-logo-container').innerHTML;
             DEFAULT_SVGS.stamp = document.getElementById('inv-stamp-container').innerHTML;
             DEFAULT_SVGS.signature = document.getElementById('inv-sign-container').innerHTML;
@@ -1271,7 +1553,6 @@
                         if (urlInp) urlInp.value = saved;
                     }
                 } else if (configUrl) {
-                    // محاولة تحميل الصورة تلقائياً من جوار الملف (مثل logo.png)
                     renderAssetImage(key, configUrl, true);
                     if (key === 'logo') {
                         const urlInp = document.getElementById('inp-logo-url');
@@ -1333,7 +1614,6 @@
             const urlInp = document.getElementById('inp-logo-url');
             if (urlInp) urlInp.value = COMPANY_ASSETS_CONFIG.logoUrl || '';
 
-            // إعادة التحقق من وجود logo.png بجانب الملف
             if (COMPANY_ASSETS_CONFIG.logoUrl) renderAssetImage('logo', COMPANY_ASSETS_CONFIG.logoUrl, true);
             if (COMPANY_ASSETS_CONFIG.stampUrl) renderAssetImage('stamp', COMPANY_ASSETS_CONFIG.stampUrl, true);
             if (COMPANY_ASSETS_CONFIG.signatureUrl) renderAssetImage('signature', COMPANY_ASSETS_CONFIG.signatureUrl, true);
@@ -1342,7 +1622,7 @@
         }
 
         // ---------------------------------------------------------
-        // 5. إدارة الترقيم التسلسلي + التخزين المحلي + Google Sheets
+        // 6. إدارة الترقيم التسلسلي + التخزين المحلي + Google Sheets
         // ---------------------------------------------------------
         function extractSeqNumber(invId) {
             if (!invId) return 0;
@@ -1365,16 +1645,16 @@
             if (!badge) return;
 
             if (state === 'connected') {
-                badge.className = 'hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700';
+                badge.className = 'hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700';
                 badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>متصل بـ Google Sheets</span>';
             } else if (state === 'syncing') {
-                badge.className = 'hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700';
+                badge.className = 'hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700';
                 badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-blue-600"></i><span>جاري المزامنة...</span>';
             } else if (state === 'error') {
-                badge.className = 'hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700';
-                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>تخزين محلي (تعذر الشيت)</span>';
+                badge.className = 'hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-700';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>تخزين محلي</span>';
             } else {
-                badge.className = 'hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600';
+                badge.className = 'hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600';
                 badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>تخزين محلي</span>';
             }
         }
@@ -1402,6 +1682,10 @@
                     const chk = document.getElementById('chk-auto-next');
                     if (chk) chk.checked = savedAutoNext === 'true';
                 }
+                const savedLang = localStorage.getItem('it_invoice_lang');
+                if (savedLang && ['ar', 'en', 'bilingual'].includes(savedLang)) {
+                    currentInvoiceLang = savedLang;
+                }
             } catch (err) {
                 console.warn('LocalStorage unavailable:', err);
             }
@@ -1412,6 +1696,7 @@
                 localStorage.setItem('it_invoice_archive', JSON.stringify(invoiceArchive));
                 localStorage.setItem('it_invoice_last_seq', String(lastSavedSequence));
                 localStorage.setItem('it_staff_name', currentStaff);
+                localStorage.setItem('it_invoice_lang', currentInvoiceLang);
                 const chk = document.getElementById('chk-auto-next');
                 if (chk) localStorage.setItem('it_auto_next', String(chk.checked));
             } catch (err) {
@@ -1478,7 +1763,7 @@
         }
 
         // ---------------------------------------------------------
-        // 6. تبديل نوع الحجز + الاختصارات السريعة + عدد الأفراد
+        // 7. تبديل نوع الحجز + الاختصارات السريعة + عدد الأفراد
         // ---------------------------------------------------------
         function renderQuickPresets(type) {
             const container = document.getElementById('quick-presets-container');
@@ -1589,7 +1874,7 @@
         }
 
         // ---------------------------------------------------------
-        // 7. التواريخ الذكية + حساب الليالي السريع
+        // 8. التواريخ الذكية + حساب الليالي السريع
         // ---------------------------------------------------------
         function parseDateSafe(dateStr) {
             if (!dateStr) return null;
@@ -1621,6 +1906,9 @@
         function formatIssueDate(dateStr) {
             const d = parseDateSafe(dateStr);
             if (!d) return '—';
+            if (currentInvoiceLang === 'ar') {
+                return `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+            }
             return `${d.getDate()} ${EN_SHORT_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
         }
 
@@ -1644,7 +1932,7 @@
 
             const diffMs = dOut.getTime() - dIn.getTime();
             const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
-            if (nights < 0) return { ar: 'تاريخ الخروج قبل الدخول!', en: '', plain: 'تاريخ الخروج قبل الدخول!' };
+            if (nights < 0) return { ar: 'تاريخ الخروج قبل الدخول!', en: 'Invalid Dates!', plain: 'تاريخ الخروج قبل الدخول!' };
             if (nights === 0) return { ar: 'رحلة يوم واحد', en: '1 Day Trip', plain: 'رحلة يوم واحد (1 Day Trip)' };
 
             const days = nights + 1;
@@ -1659,7 +1947,7 @@
         }
 
         // ---------------------------------------------------------
-        // 8. تحديث المعاينة الحية + QR Code مستقر 100% بـ qrcode-generator
+        // 9. تحديث المعاينة الحية + QR Code مستقر 100%
         // ---------------------------------------------------------
         function setPreviewText(id, value, isPlaceholder = false) {
             const el = document.getElementById(id);
@@ -1705,31 +1993,32 @@
             const container = document.getElementById('out-payment-badge');
             if (!container) return;
 
+            const isAr = currentInvoiceLang === 'ar';
             const badges = {
                 instapay: `
-                    <div class="border-2 border-[#6b21a8] rounded-xl px-3 py-1 bg-white shadow-sm flex items-center justify-center leading-none">
+                    <div class="border-2 border-[#6b21a8] rounded-xl px-3 py-1 bg-white shadow-sm flex items-center justify-center leading-none" dir="ltr">
                         <span class="font-inter font-black italic text-[16px] tracking-tighter text-[#581c87]">INSTA</span>
                         <span class="font-inter font-black italic text-[16px] tracking-tighter text-[#f59e0b]">PAY</span>
                     </div>`,
                 vodafone: `
                     <div class="border-2 border-[#e60000] rounded-xl px-2.5 py-1 bg-[#fef2f2] shadow-sm flex items-center gap-1.5 leading-none">
                         <i class="fa-solid fa-mobile-screen-button text-[#e60000] text-sm"></i>
-                        <span class="font-inter font-black text-[12.5px] text-[#b91c1c]">Vodafone Cash</span>
+                        <span class="${isAr ? 'font-cairo text-[13px]' : 'font-inter text-[12.5px]'} font-black text-[#b91c1c]">${isAr ? 'فودافون كاش' : 'Vodafone Cash'}</span>
                     </div>`,
                 bank: `
                     <div class="border-2 border-[#0b2253] rounded-xl px-2.5 py-1 bg-[#eff6ff] shadow-sm flex items-center gap-1.5 leading-none">
                         <i class="fa-solid fa-building-columns text-[#0b2253] text-sm"></i>
-                        <span class="font-inter font-black text-[12.5px] text-[#0b2253]">Bank Transfer</span>
+                        <span class="${isAr ? 'font-cairo text-[13px]' : 'font-inter text-[12.5px]'} font-black text-[#0b2253]">${isAr ? 'تحويل بنكي' : 'Bank Transfer'}</span>
                     </div>`,
                 cash: `
                     <div class="border-2 border-[#15803d] rounded-xl px-3 py-1 bg-[#f0fdf4] shadow-sm flex items-center gap-1.5 leading-none">
                         <i class="fa-solid fa-money-bill-1-wave text-[#15803d] text-sm"></i>
-                        <span class="font-inter font-black text-[13.5px] text-[#15803d]">CASH</span>
+                        <span class="${isAr ? 'font-cairo text-[13.5px]' : 'font-inter text-[13.5px]'} font-black text-[#15803d]">${isAr ? 'نقداً (كاش)' : 'CASH'}</span>
                     </div>`,
                 card: `
                     <div class="border-2 border-[#1d4ed8] rounded-xl px-2.5 py-1 bg-[#eff6ff] shadow-sm flex items-center gap-1.5 leading-none">
                         <i class="fa-regular fa-credit-card text-[#1d4ed8] text-sm"></i>
-                        <span class="font-inter font-black text-[12.5px] text-[#1e40af]">Visa / Card</span>
+                        <span class="${isAr ? 'font-cairo text-[13px]' : 'font-inter text-[12.5px]'} font-black text-[#1e40af]">${isAr ? 'فيزا / ماستر' : 'Visa / Card'}</span>
                     </div>`
             };
             container.innerHTML = badges[method] || badges.instapay;
@@ -1744,12 +2033,15 @@
             const bannerAr = document.getElementById('inv-banner-ar');
             const bannerEn = document.getElementById('inv-banner-en');
 
+            const isEn = currentInvoiceLang === 'en';
+            const enSizeClass = isEn ? 'text-[16px] font-black font-inter' : 'text-[12px] font-bold font-inter';
+
             if (status === 'deposit') {
                 box.className = 'rounded-2xl border-2 border-[#d97706] bg-[#fffbeb] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#d97706] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-hand-holding-dollar text-sm';
                 arEl.className = 'text-[17px] font-black text-[#b45309]';
-                enEl.className = 'text-[12px] font-bold text-[#b45309] font-inter';
+                enEl.className = `${enSizeClass} text-[#b45309]`;
                 arEl.textContent = 'حجز بعربون';
                 enEl.textContent = 'Deposit Paid';
                 bannerAr.textContent = 'فاتورة حجز بعربون';
@@ -1759,7 +2051,7 @@
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-clock text-sm';
                 arEl.className = 'text-[17px] font-black text-[#1d4ed8]';
-                enEl.className = 'text-[12px] font-bold text-[#1d4ed8] font-inter';
+                enEl.className = `${enSizeClass} text-[#1d4ed8]`;
                 arEl.textContent = 'حجز مبدئي';
                 enEl.textContent = 'Pending Booking';
                 bannerAr.textContent = 'فاتورة حجز مبدئي';
@@ -1769,15 +2061,15 @@
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-check text-base';
                 arEl.className = 'text-[17px] font-black text-[#15803d]';
-                enEl.className = 'text-[12px] font-bold text-[#15803d] font-inter';
+                enEl.className = `${enSizeClass} text-[#15803d]`;
                 arEl.textContent = 'حجز مؤكد';
                 enEl.textContent = 'Confirmed Booking';
                 bannerAr.textContent = 'فاتورة حجز مؤكدة';
-                bannerEn.textContent = 'Booking Invoice';
+                bannerEn.textContent = isEn ? 'Confirmed Booking Invoice' : 'Booking Invoice';
             }
         }
 
-        function updateQRCode(invNo, clientName, bookingTitle, guestsEn, amountText) {
+        function updateQRCode(invNo, clientName, bookingTitle, guestsText, amountText) {
             const qrContainer = document.getElementById('inv-qrcode');
             if (!qrContainer || typeof qrcode === 'undefined') return;
             qrContainer.innerHTML = '';
@@ -1796,7 +2088,7 @@
                     `Invoice: ${invNo}`,
                     `Client: ${clientName || 'N/A'}`,
                     bookingTitle ? `Booking: ${bookingTitle}` : null,
-                    guestsEn ? `Guests: ${guestsEn}` : null,
+                    guestsText ? `Guests: ${guestsText}` : null,
                     `Total: ${amountText}`,
                     'Tel: 01042959931'
                 ].filter(Boolean).join('\n');
@@ -1853,51 +2145,60 @@
             const itemEn = document.getElementById('inp-item-en').value.trim();
             const itemAr = document.getElementById('inp-item-ar').value.trim();
 
-            const itemHTML = formatBilingualHTML(itemAr, itemEn, true);
+            const itemHTML = formatLocalizedHTML(itemAr, itemEn, true);
 
             const unitIdx = parseInt(document.getElementById('inp-unit-select').value, 10) || 0;
             const unitObj = cfg.units[unitIdx] || cfg.units[0];
             let unitHTML = '—';
             if (unitObj.en === 'custom') {
-                unitHTML = formatBilingualHTML(
+                unitHTML = formatLocalizedHTML(
                     document.getElementById('inp-custom-unit-ar').value,
                     document.getElementById('inp-custom-unit-en').value
                 );
             } else {
-                unitHTML = formatBilingualHTML(unitObj.ar, unitObj.en);
+                unitHTML = formatLocalizedHTML(unitObj.ar, unitObj.en);
             }
 
             const routeIdx = parseInt(document.getElementById('inp-route-select').value, 10) || 0;
             const routeObj = cfg.routes[routeIdx] || cfg.routes[0];
             let routeHTML = '—';
             if (routeObj.en === 'custom') {
-                routeHTML = formatBilingualHTML(
+                routeHTML = formatLocalizedHTML(
                     document.getElementById('inp-custom-route-ar').value,
                     document.getElementById('inp-custom-route-en').value
                 );
             } else {
-                routeHTML = formatBilingualHTML(routeObj.ar, routeObj.en);
+                routeHTML = formatLocalizedHTML(routeObj.ar, routeObj.en);
             }
 
             const adultsVal = document.getElementById('inp-adults').value;
             const childrenVal = document.getElementById('inp-children').value;
             const guests = formatGuestsParts(adultsVal, childrenVal);
-            const guestsHTML = formatBilingualHTML(guests.ar, guests.en);
+            const guestsHTML = formatLocalizedHTML(guests.ar, guests.en);
 
             const checkin = document.getElementById('inp-checkin').value;
             const checkout = document.getElementById('inp-checkout').value;
             const duration = computeDurationParts(checkin, checkout);
-            const durationHTML = formatBilingualHTML(duration.ar, duration.en);
+            const durationHTML = formatLocalizedHTML(duration.ar, duration.en);
 
             const checkinParts = formatBilingualDateParts(checkin);
             const checkoutParts = formatBilingualDateParts(checkout);
-            const checkinHTML = formatBilingualHTML(checkinParts.ar, checkinParts.en);
-            const checkoutHTML = formatBilingualHTML(checkoutParts.ar, checkoutParts.en);
+            const checkinHTML = formatLocalizedHTML(checkinParts.ar, checkinParts.en);
+            const checkoutHTML = formatLocalizedHTML(checkoutParts.ar, checkoutParts.en);
 
             const rawAmount = parseFloat(document.getElementById('inp-amount').value);
             const currency = document.getElementById('inp-currency').value || 'EGP';
             const hasAmount = !isNaN(rawAmount) && rawAmount > 0;
-            const formattedAmount = hasAmount ? `${rawAmount.toLocaleString('en-US')} ${currency}` : `0 ${currency}`;
+            const displayNumber = hasAmount ? rawAmount.toLocaleString('en-US') : '0';
+            const formattedAmount = currentInvoiceLang === 'ar'
+                ? `${displayNumber} ${CURRENCY_AR_MAP[currency] || currency}`
+                : `${displayNumber} ${currency}`;
+
+            const amountEl = document.getElementById('out-total-amount');
+            if (amountEl) {
+                amountEl.dir = currentInvoiceLang === 'ar' ? 'rtl' : 'ltr';
+                amountEl.textContent = formattedAmount;
+            }
 
             const payment = document.getElementById('inp-payment').value;
             const status = document.getElementById('inp-status').value;
@@ -1916,7 +2217,6 @@
             setPreviewHTML('out-checkout-val', checkoutHTML, !checkout);
 
             document.getElementById('computed-duration-preview').textContent = duration.plain === '—' ? 'اختر التواريخ' : duration.plain;
-            document.getElementById('out-total-amount').textContent = formattedAmount;
 
             renderPaymentBadge(payment);
             renderBookingStatus(status);
@@ -1930,14 +2230,14 @@
             document.getElementById('inv-qr-wrapper').style.visibility = showQr ? 'visible' : 'hidden';
 
             if (showQr) {
-                updateQRCode(invNo, clientName, itemEn || itemAr, guests.en, formattedAmount);
+                updateQRCode(invNo, clientName, itemEn || itemAr, guests.en, `${displayNumber} ${currency}`);
             }
 
             updateReadinessIndicator();
         }
 
         // ---------------------------------------------------------
-        // 9. الحفظ + التجديد التلقائي لرقم الفاتورة + التصدير السريع
+        // 10. الحفظ + التجديد التلقائي لرقم الفاتورة + التصدير السريع
         // ---------------------------------------------------------
         function generateNextInvoiceNo() {
             const currentCode = document.getElementById('inp-invoice-no').value.trim();
@@ -2008,6 +2308,7 @@
             const record = {
                 id: invId,
                 type: currentBookingType,
+                langMode: currentInvoiceLang,
                 issueDate: document.getElementById('inp-issue-date').value,
                 clientName: clientName,
                 clientPhone: document.getElementById('inp-client-phone').value.trim(),
@@ -2130,7 +2431,7 @@
         }
 
         // ---------------------------------------------------------
-        // 10. الأرشيف والمثال التجريبي والمسح والتراجع
+        // 11. الأرشيف والمثال التجريبي والمسح والتراجع
         // ---------------------------------------------------------
         function openArchiveModal() {
             renderArchiveList();
@@ -2165,11 +2466,14 @@
                 return;
             }
 
+            const langTagMap = { ar: 'عربي', en: 'EN', bilingual: 'AR+EN' };
+
             listEl.innerHTML = filtered.map(inv => `
                 <div class="bg-slate-50 hover:bg-blue-50/50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 transition">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="px-2.5 py-0.5 rounded-lg bg-[#0b2253] text-white text-xs font-extrabold font-inter">${escapeHtml(inv.id)}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-extrabold">${langTagMap[inv.langMode] || 'AR+EN'}</span>
                             <span class="font-extrabold text-sm text-slate-800">${escapeHtml(inv.clientName)}</span>
                             <span class="text-xs font-bold text-slate-500 font-inter" dir="ltr">${escapeHtml(inv.clientPhone)}</span>
                         </div>
@@ -2198,6 +2502,9 @@
             if (!inv) return;
 
             isEditingArchived = true;
+            if (inv.langMode && ['ar', 'en', 'bilingual'].includes(inv.langMode)) {
+                setInvoiceLanguage(inv.langMode, false);
+            }
             setBookingType(inv.type || 'cruise');
             document.getElementById('inp-invoice-no').value = inv.id || '';
             document.getElementById('inp-issue-date').value = inv.issueDate || '';
@@ -2227,7 +2534,7 @@
             updateUndoButtonState();
 
             setBookingType('cruise');
-            document.getElementById('inp-client-name').value = 'أ \\ احمد عادل الشافعى';
+            document.getElementById('inp-client-name').value = currentInvoiceLang === 'en' ? 'Mr. Ahmed Adel El-Shafey' : 'أ \\ احمد عادل الشافعى';
             document.getElementById('inp-client-phone').value = '01040060077';
             document.getElementById('inp-item-en').value = 'Jazz Crown Prince';
             document.getElementById('inp-item-ar').value = 'جاز كروان برنس';
@@ -2243,12 +2550,13 @@
             document.getElementById('inp-status').value = 'confirmed';
 
             updateInvoicePreview();
-            showToast('تم تعبئة مثال تجريبي للمعاينة (اضغط "مسح" للعودة للوضع الفارغ).', 'info');
+            showToast('تم تعبئة مثال تجريبي للمعاينة (جرّب تبديل اللغة من الأعلى!).', 'info');
         }
 
         function captureFormState() {
             return {
                 type: currentBookingType,
+                langMode: currentInvoiceLang,
                 invoiceNo: document.getElementById('inp-invoice-no').value,
                 issueDate: document.getElementById('inp-issue-date').value,
                 clientName: document.getElementById('inp-client-name').value,
@@ -2309,6 +2617,7 @@
         function undoClearForm() {
             if (!lastFormSnapshot) return;
             const s = lastFormSnapshot;
+            if (s.langMode) setInvoiceLanguage(s.langMode, false);
             setBookingType(s.type);
             document.getElementById('inp-invoice-no').value = s.invoiceNo;
             document.getElementById('inp-issue-date').value = s.issueDate;
@@ -2339,7 +2648,7 @@
         }
 
         // ---------------------------------------------------------
-        // 11. محرك التصدير الفائق (html-to-image مطابق 100% للعرض)
+        // 12. محرك التصدير الفائق (html-to-image مطابق 100% للعرض)
         // ---------------------------------------------------------
         async function renderInvoiceImage(format = 'png') {
             const paper = document.getElementById('invoice-paper');
@@ -2435,11 +2744,18 @@
 
             const invNo = document.getElementById('inp-invoice-no').value.trim();
             const client = document.getElementById('inp-client-name').value.trim();
-            const item = document.getElementById('inp-item-ar').value.trim() || document.getElementById('inp-item-en').value.trim() || '—';
-            const guests = formatGuestsParts(document.getElementById('inp-adults').value, document.getElementById('inp-children').value).ar;
             const amount = document.getElementById('out-total-amount').textContent.trim();
+            const guestsParts = formatGuestsParts(document.getElementById('inp-adults').value, document.getElementById('inp-children').value);
 
-            const msg = `أهلاً بك ${client} 🌹\nمرفق لحضرتك فاتورة الحجز من شركة *Infinity Travel*\n\n• رقم الفاتورة: ${invNo}\n• الحجز: ${item}\n• عدد الأفراد: ${guests}\n• الإجمالي: ${amount}\n\nنتمنى لحضرتك رحلة سعيدة ✨`;
+            let msg = '';
+            if (currentInvoiceLang === 'en') {
+                const itemEn = document.getElementById('inp-item-en').value.trim() || document.getElementById('inp-item-ar').value.trim() || '—';
+                msg = `Hello ${client} 🌟\nPlease find attached your booking invoice from *Infinity Travel*.\n\n• Invoice No: ${invNo}\n• Booking: ${itemEn}\n• Guests: ${guestsParts.en}\n• Total Amount: ${amount}\n\nWe wish you a wonderful trip! ✨`;
+            } else {
+                const itemAr = document.getElementById('inp-item-ar').value.trim() || document.getElementById('inp-item-en').value.trim() || '—';
+                msg = `أهلاً بك ${client} 🌹\nمرفق لحضرتك فاتورة الحجز من شركة *Infinity Travel*\n\n• رقم الفاتورة: ${invNo}\n• الحجز: ${itemAr}\n• عدد الأفراد: ${guestsParts.ar}\n• الإجمالي: ${amount}\n\nنتمنى لحضرتك رحلة سعيدة ✨`;
+            }
+
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
@@ -2462,13 +2778,14 @@
         }
 
         // ---------------------------------------------------------
-        // 12. تهيئة التطبيق ببداية نظيفة وفارغة تماماً
+        // 13. تهيئة التطبيق ببداية نظيفة ومستقرة
         // ---------------------------------------------------------
         function initApp() {
             initCompanyAssets();
             loadLocalStorage();
             updateArchiveBadge();
             setBookingType('cruise');
+            setInvoiceLanguage(currentInvoiceLang, false);
             startFreshInvoice(false);
 
             const liveInputs = [
