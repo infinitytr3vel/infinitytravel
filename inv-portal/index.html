@@ -69,7 +69,7 @@
 
         /* =========================================================
            تصميم ورقة الفاتورة A4 القياسية (794x1123 px)
-           متوافقة 100% مع التصدير المباشر (PNG / PDF / Print) بدون clip-path
+           متوافقة 100% مع التصدير المباشر (PNG / PDF / Print)
            ========================================================= */
         #invoice-paper {
             width: 794px;
@@ -89,7 +89,6 @@
             border: 1.5px solid #163b7a;
         }
 
-        /* شريط العنوان الرئيسي بشكل متناسق وآمن تماماً عند التصدير */
         .inv-main-banner {
             background: linear-gradient(180deg, #163c80 0%, #091d46 100%);
             border-radius: 18px;
@@ -97,7 +96,6 @@
             box-shadow: 0 6px 18px rgba(11, 34, 83, 0.22);
         }
 
-        /* التاب العلوي للأقسام بدون clip-path حتى لا يختفي النص أثناء التصدير */
         .inv-section-tab {
             background: linear-gradient(90deg, #0b2253 0%, #1a4796 100%);
             border-top-left-radius: 14px;
@@ -110,14 +108,12 @@
             transform: rotate(-6deg);
         }
 
-        /* شبكة جدول تفاصيل الحجز المتوازنة */
         .inv-detail-row {
             display: grid;
             grid-template-columns: 112px 14px 1fr 14px 112px;
             align-items: center;
         }
 
-        /* تنسيق القيم الفارغة داخل المعاينة */
         .empty-placeholder {
             color: #94a3b8 !important;
             font-weight: 600 !important;
@@ -482,18 +478,19 @@
                 </div>
             </div>
 
-            <!-- كارت 4: إعدادات الختم والإمضاء واللوجو و QR (قابلة للطي) -->
+            <!-- كارت 4: إعدادات اللوجو الحقيقي والختم والإمضاء و QR -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <button type="button" onclick="toggleAssetsPanel()"
                     class="w-full px-5 py-3.5 flex items-center justify-between text-sm font-extrabold text-[#0b2253] hover:bg-slate-50 transition">
                     <span class="flex items-center gap-2">
                         <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs"><i class="fa-solid fa-stamp"></i></span>
-                        تخصيص اللوجو والختم والإمضاء و QR Code
+                        اللوجو الحقيقي والختم والإمضاء و QR Code
                     </span>
                     <i id="assets-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
                 </button>
 
-                <div id="assets-panel" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+                <div id="assets-panel" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 space-y-4">
+                    <!-- مفاتيح الإظهار والإخفاء -->
                     <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-700">
                         <label class="flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" id="chk-show-stamp" checked class="w-4 h-4 accent-blue-700 rounded">
@@ -509,10 +506,30 @@
                         </label>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                    <!-- ربط اللوجو الحقيقي بمسار ملف أو رابط على الموقع -->
+                    <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 space-y-2">
+                        <div class="text-xs font-extrabold text-[#0b2253] flex items-center gap-1.5">
+                            <i class="fa-solid fa-link text-blue-600"></i>
+                            <span>مسار أو رابط اللوجو الحقيقي على الموقع:</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            ضع صورة اللوجو باسم <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-bold text-blue-800" dir="ltr">logo.png</code> بجانب ملف الصفحة على استضافتك ليظهر تلقائياً، أو اكتب مسار/رابط الصورة هنا:
+                        </p>
+                        <div class="flex gap-2">
+                            <input type="text" id="inp-logo-url" dir="ltr" placeholder="logo.png أو https://yoursite.com/logo.png"
+                                class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-xs font-bold bg-white">
+                            <button type="button" onclick="applyLogoUrlFromInput()"
+                                class="px-3 py-1.5 rounded-lg bg-[#0b2253] hover:bg-blue-900 text-white text-xs font-bold transition shrink-0">
+                                تطبيق وحفظ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- رفع ملفات من الجهاز (تُحفظ تلقائياً في المتصفح) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <label class="cursor-pointer border border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-2.5 text-center transition bg-slate-50 hover:bg-blue-50/40">
                             <i class="fa-solid fa-image text-blue-600 text-lg mb-1 block"></i>
-                            <span class="text-[11px] font-bold text-slate-700 block">رفع لوجو PNG</span>
+                            <span class="text-[11px] font-bold text-slate-700 block">رفع لوجو من الجهاز</span>
                             <input type="file" accept="image/*" class="hidden" onchange="handleAssetUpload(event, 'logo')">
                         </label>
                         <label class="cursor-pointer border border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-2.5 text-center transition bg-slate-50 hover:bg-blue-50/40">
@@ -525,6 +542,14 @@
                             <span class="text-[11px] font-bold text-slate-700 block">رفع إمضاء PNG</span>
                             <input type="file" accept="image/*" class="hidden" onchange="handleAssetUpload(event, 'signature')">
                         </label>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                        <span class="text-[11px] text-slate-500">الصور المرفوعة تُحفظ تلقائياً في المتصفح.</span>
+                        <button type="button" onclick="resetCustomAssets()"
+                            class="text-[11px] font-bold text-rose-600 hover:text-rose-700 hover:underline">
+                            <i class="fa-solid fa-rotate-left ml-1"></i>استعادة الافتراضي
+                        </button>
                     </div>
                 </div>
             </div>
@@ -601,7 +626,6 @@
 
                     <!-- =========================================================
                          قالب الفاتورة الرسمي (A4: 794px × 1123px)
-                         مطابق للتصميم الأصلي + تصدير مطابق 100% للعرض
                          ========================================================= -->
                     <div id="invoice-paper">
 
@@ -636,8 +660,8 @@
                             <!-- 1. الترويسة (Header) -->
                             <div>
                                 <div class="flex items-center justify-between gap-4 pb-1.5">
-                                    <!-- اللوجو يسار -->
-                                    <div class="w-[225px] flex items-center justify-center" id="inv-logo-container">
+                                    <!-- اللوجو يسار (يستبدل تلقائياً بـ logo.png عند توفره) -->
+                                    <div class="w-[225px] h-[118px] flex items-center justify-center" id="inv-logo-container">
                                         <svg viewBox="0 0 320 205" class="w-[198px] h-auto" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
                                                 <linearGradient id="infLoopGrad" x1="40" y1="85" x2="265" y2="115" gradientUnits="userSpaceOnUse">
@@ -775,7 +799,7 @@
                                 </div>
                             </div>
 
-                            <!-- 5. قسم تفاصيل الحجز (شامل عدد الأفراد وعزل كامل للغتين) -->
+                            <!-- 5. قسم تفاصيل الحجز -->
                             <div class="mt-1">
                                 <div class="inv-section-tab inline-flex items-center gap-2 px-5 py-1.5 text-white text-[14px] font-extrabold pr-7 leading-none">
                                     <i id="inv-details-icon" class="fa-solid fa-ship text-xs"></i>
@@ -784,7 +808,6 @@
                                     <span class="font-inter">Booking Details</span>
                                 </div>
                                 <div class="inv-card-bg rounded-2xl rounded-tl-none px-4 py-1 shadow-sm text-[13.5px]">
-                                    <!-- صف 1: اسم النايل كروز / الفندق / الرحلة -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div id="out-lbl-item-en" class="font-extrabold text-[#0b2253] font-inter">Cruise Name</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -793,7 +816,6 @@
                                         <div id="out-lbl-item-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">اسم النايل كروز</div>
                                     </div>
 
-                                    <!-- صف 2: نوع الكابينة / الغرفة -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div id="out-lbl-unit-en" class="font-extrabold text-[#0b2253] font-inter">Cabin Type</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -802,7 +824,6 @@
                                         <div id="out-lbl-unit-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">نوع الكابينة</div>
                                     </div>
 
-                                    <!-- صف 3: خط الرحلة / نظام الإقامة -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div id="out-lbl-route-en" class="font-extrabold text-[#0b2253] font-inter">Route</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -811,7 +832,6 @@
                                         <div id="out-lbl-route-ar" class="text-right font-extrabold text-[#0b2253]" dir="rtl">خط الرحلة</div>
                                     </div>
 
-                                    <!-- صف 4: عدد الأفراد -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div class="font-extrabold text-[#0b2253] font-inter">Guests</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -820,7 +840,6 @@
                                         <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">عدد الأفراد</div>
                                     </div>
 
-                                    <!-- صف 5: مدة الرحلة -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div class="font-extrabold text-[#0b2253] font-inter">Duration</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -829,7 +848,6 @@
                                         <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">مدة الرحلة</div>
                                     </div>
 
-                                    <!-- صف 6: تاريخ الدخول -->
                                     <div class="inv-detail-row py-1.5 border-b border-blue-200/75">
                                         <div class="font-extrabold text-[#0b2253] font-inter">Check-in</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -838,7 +856,6 @@
                                         <div class="text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الدخول</div>
                                     </div>
 
-                                    <!-- صف 7: تاريخ الخروج -->
                                     <div class="inv-detail-row py-1.5">
                                         <div class="font-extrabold text-[#0b2253] font-inter">Check-out</div>
                                         <div class="text-center font-extrabold">:</div>
@@ -892,7 +909,7 @@
                                 <div class="w-12 h-[4px] bg-gradient-to-r from-[#7e22ce] to-transparent rounded-full"></div>
                             </div>
 
-                            <!-- 8. التذييل (إمضاء + ختم + QR) -->
+                            <!-- 8. التذييل (إمضاء + ختم دائري متناسق + QR) -->
                             <div class="grid grid-cols-12 items-center mt-1 pt-0.5">
                                 <div class="col-span-4 flex flex-col items-center justify-center">
                                     <div class="text-[15px] font-black text-[#0b2253] leading-tight">مدير الشركة</div>
@@ -906,34 +923,43 @@
                                     </div>
                                 </div>
 
+                                <!-- ختم الشركة الدائري المعدّل والمتناسق هندسياً -->
                                 <div class="col-span-4 flex items-center justify-center border-x-2 border-[#0b2253]/25 py-0.5">
                                     <div id="inv-stamp-container" class="stamp-effect flex items-center justify-center">
-                                        <svg viewBox="0 0 200 200" class="w-[132px] h-[132px]" xmlns="http://www.w3.org/2000/svg">
+                                        <svg viewBox="0 0 200 200" class="w-[134px] h-[134px]" xmlns="http://www.w3.org/2000/svg">
                                             <defs>
-                                                <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100"/>
-                                                <path id="bottomArc" d="M 28,105 A 72,72 0 0,0 172,105"/>
+                                                <path id="stampTopArc" d="M 27,100 A 73,73 0 1,1 173,100"/>
+                                                <path id="stampBottomArc" d="M 24,104 A 76,76 0 0,0 176,104"/>
                                             </defs>
-                                            <circle cx="100" cy="100" r="92" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="180 3 40 2 90 2"/>
-                                            <circle cx="100" cy="100" r="86" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
-                                            <circle cx="100" cy="100" r="56" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-                                            <text fill="#1d4ed8" font-family="Cairo, sans-serif" font-weight="900" font-size="21">
-                                                <textPath href="#topArc" startOffset="50%" text-anchor="middle">إنفينيتي ترافيل</textPath>
+                                            <!-- الإطارات الدائرية النظيفة -->
+                                            <circle cx="100" cy="100" r="93" fill="none" stroke="#1d4ed8" stroke-width="3.6"/>
+                                            <circle cx="100" cy="100" r="87" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
+                                            <circle cx="100" cy="100" r="57" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+
+                                            <!-- النص العلوي العربي -->
+                                            <text fill="#1d4ed8" font-family="Cairo, sans-serif" font-weight="900" font-size="18.5">
+                                                <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">إنفينيتي ترافيل</textPath>
                                             </text>
-                                            <text x="27" y="106" fill="#1d4ed8" font-size="16" text-anchor="middle">★</text>
-                                            <text x="173" y="106" fill="#1d4ed8" font-size="16" text-anchor="middle">★</text>
-                                            <text fill="#1d4ed8" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">
-                                                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">C.R. 143872 - Hurghada</textPath>
+
+                                            <!-- النجمتان الجانبيتان -->
+                                            <text x="27" y="106" fill="#1d4ed8" font-size="14" text-anchor="middle">★</text>
+                                            <text x="173" y="106" fill="#1d4ed8" font-size="14" text-anchor="middle">★</text>
+
+                                            <!-- النص السفلي الإنجليزي -->
+                                            <text fill="#1d4ed8" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.4">
+                                                <textPath href="#stampBottomArc" startOffset="50%" text-anchor="middle">C.R. 143872 - Hurghada</textPath>
                                             </text>
-                                            <g transform="translate(50, 56) scale(0.31)">
-                                                <path d="M63 63 C50 84, 52 115, 76 126 C106 139, 136 122, 161 95 C185 69, 214 57, 240 65 C262 72, 271 95, 260 115 C248 135, 217 140, 191 129"
-                                                      fill="none" stroke="#1d4ed8" stroke-width="14" stroke-linecap="round"/>
-                                                <text x="160" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="56" fill="#1d4ed8">infinity</text>
-                                                <text x="160" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="22" fill="#1d4ed8" letter-spacing="9">TRAVEL</text>
-                                            </g>
+
+                                            <!-- رمز اللانهاية المغلق والمتناسق أعلى الاسم بدون أي تداخل -->
+                                            <path d="M 100,82 C 91,68 70,68 70,82 C 70,96 91,96 100,82 C 109,68 130,68 130,82 C 130,96 109,96 100,82 Z"
+                                                  fill="none" stroke="#1d4ed8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <text x="100" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="19" fill="#1d4ed8" letter-spacing="-0.3">infinity</text>
+                                            <text x="100" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.2" fill="#1d4ed8" letter-spacing="3.5">TRAVEL</text>
                                         </svg>
                                     </div>
                                 </div>
 
+                                <!-- كود التحقق QR Code -->
                                 <div class="col-span-4 flex flex-col items-center justify-center" id="inv-qr-wrapper">
                                     <div class="p-1.5 bg-white border-2 border-[#0b2253]/25 rounded-xl shadow-sm flex items-center justify-center w-[84px] h-[84px]">
                                         <div id="inv-qrcode" class="w-[72px] h-[72px] flex items-center justify-center"></div>
@@ -1004,6 +1030,19 @@
          5. المنطق البرمجي الكامل (JavaScript)
          ========================================================= -->
     <script>
+        // =========================================================
+        // إعدادات الصور الرسمية للشركة (ضع الصور بجانب هذا الملف أو ضع رابطها الكامل)
+        // إذا لم تكن الصورة موجودة، يظهر التصميم الافتراضي تلقائياً بدون أي خطأ
+        // =========================================================
+        const COMPANY_ASSETS_CONFIG = {
+            logoUrl: 'logo.png',        // ضع ملف اللوجو الحقيقي باسم logo.png بجانب ملف الصفحة (أو رابط مباشر)
+            stampUrl: 'stamp.png',      // اختياري: ضع صورة الختم المفرغة باسم stamp.png بجانب الملف
+            signatureUrl: 'sign.png'    // اختياري: ضع صورة الإمضاء المفرغة باسم sign.png بجانب الملف
+        };
+
+        // رابط Google Apps Script Web App المرتبط بشيت فواتير Infinity Travel
+        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzO7ZAvYNKGdM6z-T9DvtpcHRg1WwMrs3cXQOmFhGBRJacnqlgRw-duuivqTrvjgdPm/exec';
+
         // ---------------------------------------------------------
         // 1. البيانات المرجعية والقوائم الذكية + الاختصارات السريعة
         // ---------------------------------------------------------
@@ -1104,9 +1143,6 @@
         const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         const EN_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-        // رابط Google Apps Script Web App المرتبط بشيت فواتير Infinity Travel
-        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzO7ZAvYNKGdM6z-T9DvtpcHRg1WwMrs3cXQOmFhGBRJacnqlgRw-duuivqTrvjgdPm/exec';
-
         // حالة التطبيق
         let currentBookingType = 'cruise';
         let lastSavedSequence = 1290;
@@ -1115,9 +1151,10 @@
         let lastSavedInvoiceId = null;
         let invoiceArchive = [];
         let isEditingArchived = false;
+        const DEFAULT_SVGS = { logo: '', stamp: '', signature: '' };
 
         // ---------------------------------------------------------
-        // 2. دوال مساعدة لعزل النصوص ثنائية اللغة (تمنع انقلاب الأقواس نهائياً)
+        // 2. دوال مساعدة لعزل النصوص ثنائية اللغة
         // ---------------------------------------------------------
         function escapeHtml(str) {
             return String(str || '')
@@ -1177,7 +1214,135 @@
         }
 
         // ---------------------------------------------------------
-        // 4. إدارة الترقيم التسلسلي + التخزين المحلي + Google Sheets
+        // 4. نظام تحميل وحفظ اللوجو الحقيقي والختم والإمضاء
+        // ---------------------------------------------------------
+        function renderAssetImage(target, src, onFailFallback = true) {
+            const map = {
+                logo: { id: 'inv-logo-container', cls: 'max-w-[215px] max-h-[112px] w-auto h-auto object-contain' },
+                stamp: { id: 'inv-stamp-container', cls: 'w-[134px] h-[134px] object-contain' },
+                signature: { id: 'inv-sign-container', cls: 'max-w-[160px] max-h-[54px] object-contain' }
+            };
+            const info = map[target];
+            const container = document.getElementById(info.id);
+            if (!container || !src) return;
+
+            const img = document.createElement('img');
+            // إضافة crossOrigin فقط للروابط الخارجية حتى لا يتعطل التصدير
+            if (/^https?:\/\//i.test(src)) {
+                img.crossOrigin = 'anonymous';
+            }
+            img.alt = target;
+            img.className = info.cls;
+
+            img.onload = function () {
+                container.innerHTML = '';
+                container.appendChild(img);
+            };
+            img.onerror = function () {
+                if (onFailFallback && DEFAULT_SVGS[target]) {
+                    container.innerHTML = DEFAULT_SVGS[target];
+                }
+            };
+            img.src = src;
+        }
+
+        function initCompanyAssets() {
+            // حفظ نسخ الـ SVG الافتراضية للرجوع إليها إذا لم توجد صور مخصصة
+            DEFAULT_SVGS.logo = document.getElementById('inv-logo-container').innerHTML;
+            DEFAULT_SVGS.stamp = document.getElementById('inv-stamp-container').innerHTML;
+            DEFAULT_SVGS.signature = document.getElementById('inv-sign-container').innerHTML;
+
+            const assets = [
+                { key: 'logo', storageKey: 'it_asset_logo', configUrl: COMPANY_ASSETS_CONFIG.logoUrl },
+                { key: 'stamp', storageKey: 'it_asset_stamp', configUrl: COMPANY_ASSETS_CONFIG.stampUrl },
+                { key: 'signature', storageKey: 'it_asset_signature', configUrl: COMPANY_ASSETS_CONFIG.signatureUrl }
+            ];
+
+            assets.forEach(({ key, storageKey, configUrl }) => {
+                let saved = null;
+                try {
+                    saved = localStorage.getItem(storageKey);
+                } catch (e) {}
+
+                if (saved) {
+                    renderAssetImage(key, saved, true);
+                    if (key === 'logo' && !saved.startsWith('data:')) {
+                        const urlInp = document.getElementById('inp-logo-url');
+                        if (urlInp) urlInp.value = saved;
+                    }
+                } else if (configUrl) {
+                    // محاولة تحميل الصورة تلقائياً من جوار الملف (مثل logo.png)
+                    renderAssetImage(key, configUrl, true);
+                    if (key === 'logo') {
+                        const urlInp = document.getElementById('inp-logo-url');
+                        if (urlInp) urlInp.value = configUrl;
+                    }
+                }
+            });
+        }
+
+        function applyLogoUrlFromInput() {
+            const url = (document.getElementById('inp-logo-url').value || '').trim();
+            if (!url) {
+                showToast('يرجى كتابة اسم الملف (مثل logo.png) أو رابط الصورة.', 'warning');
+                return;
+            }
+
+            const probe = new Image();
+            if (/^https?:\/\//i.test(url)) probe.crossOrigin = 'anonymous';
+            probe.onload = function () {
+                renderAssetImage('logo', url, false);
+                try { localStorage.setItem('it_asset_logo', url); } catch (e) {}
+                showToast('تم تحميل اللوجو الحقيقي وحفظه بنجاح!', 'success');
+            };
+            probe.onerror = function () {
+                showToast('لم يتم العثور على الصورة في هذا المسار، تأكد من اسم الملف أو الرابط.', 'error');
+            };
+            probe.src = url;
+        }
+
+        function handleAssetUpload(event, target) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const src = e.target.result;
+                renderAssetImage(target, src, false);
+                try {
+                    localStorage.setItem(`it_asset_${target}`, src);
+                } catch (err) {
+                    console.warn('Image too large for localStorage:', err);
+                }
+                showToast('تم تحديث الصورة وحفظها في المتصفح بنجاح!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomAssets() {
+            try {
+                localStorage.removeItem('it_asset_logo');
+                localStorage.removeItem('it_asset_stamp');
+                localStorage.removeItem('it_asset_signature');
+            } catch (e) {}
+
+            document.getElementById('inv-logo-container').innerHTML = DEFAULT_SVGS.logo;
+            document.getElementById('inv-stamp-container').innerHTML = DEFAULT_SVGS.stamp;
+            document.getElementById('inv-sign-container').innerHTML = DEFAULT_SVGS.signature;
+
+            const urlInp = document.getElementById('inp-logo-url');
+            if (urlInp) urlInp.value = COMPANY_ASSETS_CONFIG.logoUrl || '';
+
+            // إعادة التحقق من وجود logo.png بجانب الملف
+            if (COMPANY_ASSETS_CONFIG.logoUrl) renderAssetImage('logo', COMPANY_ASSETS_CONFIG.logoUrl, true);
+            if (COMPANY_ASSETS_CONFIG.stampUrl) renderAssetImage('stamp', COMPANY_ASSETS_CONFIG.stampUrl, true);
+            if (COMPANY_ASSETS_CONFIG.signatureUrl) renderAssetImage('signature', COMPANY_ASSETS_CONFIG.signatureUrl, true);
+
+            showToast('تمت استعادة الإعدادات الافتراضية للصور بنجاح.', 'info');
+        }
+
+        // ---------------------------------------------------------
+        // 5. إدارة الترقيم التسلسلي + التخزين المحلي + Google Sheets
         // ---------------------------------------------------------
         function extractSeqNumber(invId) {
             if (!invId) return 0;
@@ -1313,7 +1478,7 @@
         }
 
         // ---------------------------------------------------------
-        // 5. تبديل نوع الحجز + الاختصارات السريعة + عدد الأفراد
+        // 6. تبديل نوع الحجز + الاختصارات السريعة + عدد الأفراد
         // ---------------------------------------------------------
         function renderQuickPresets(type) {
             const container = document.getElementById('quick-presets-container');
@@ -1424,7 +1589,7 @@
         }
 
         // ---------------------------------------------------------
-        // 6. التواريخ الذكية + حساب الليالي السريع
+        // 7. التواريخ الذكية + حساب الليالي السريع
         // ---------------------------------------------------------
         function parseDateSafe(dateStr) {
             if (!dateStr) return null;
@@ -1494,7 +1659,7 @@
         }
 
         // ---------------------------------------------------------
-        // 7. تحديث المعاينة الحية + QR Code مستقر 100% بـ qrcode-generator
+        // 8. تحديث المعاينة الحية + QR Code مستقر 100% بـ qrcode-generator
         // ---------------------------------------------------------
         function setPreviewText(id, value, isPlaceholder = false) {
             const el = document.getElementById(id);
@@ -1612,14 +1777,12 @@
             }
         }
 
-        // توليد QR Code فائق الاستقرار يدعم العربية والإنجليزية بترميز UTF-8 ويظهر دائماً في المعاينة والصور وPDF
         function updateQRCode(invNo, clientName, bookingTitle, guestsEn, amountText) {
             const qrContainer = document.getElementById('inv-qrcode');
             if (!qrContainer || typeof qrcode === 'undefined') return;
             qrContainer.innerHTML = '';
 
             try {
-                // تفعيل ترميز UTF-8 الكامل حتى لا يتشوه النص العربي عند المسح بالكاميرا
                 if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
                     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
                 } else {
@@ -1638,7 +1801,6 @@
                     'Tel: 01042959931'
                 ].filter(Boolean).join('\n');
 
-                // typeNumber = 0 لاختيار حجم الـ QR تلقائياً مهما كان طول النص
                 const qr = qrcode(0, 'M');
                 qr.addData(lines, 'Byte');
                 qr.make();
@@ -1653,11 +1815,9 @@
                 canvas.height = size;
                 const ctx = canvas.getContext('2d');
 
-                // خلفية بيضاء نقية
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, size, size);
 
-                // رسم مربعات الكود بلون الشركة الكحلي
                 ctx.fillStyle = '#0b2253';
                 for (let row = 0; row < moduleCount; row++) {
                     for (let col = 0; col < moduleCount; col++) {
@@ -1672,7 +1832,6 @@
                     }
                 }
 
-                // تحويل الرسم إلى صورة PNG ثابتة لضمان الظهور 100% عند التصدير
                 const img = document.createElement('img');
                 img.src = canvas.toDataURL('image/png');
                 img.alt = 'Invoice Verification QR Code';
@@ -1720,13 +1879,11 @@
                 routeHTML = formatBilingualHTML(routeObj.ar, routeObj.en);
             }
 
-            // عدد الأفراد
             const adultsVal = document.getElementById('inp-adults').value;
             const childrenVal = document.getElementById('inp-children').value;
             const guests = formatGuestsParts(adultsVal, childrenVal);
             const guestsHTML = formatBilingualHTML(guests.ar, guests.en);
 
-            // التواريخ والمدة
             const checkin = document.getElementById('inp-checkin').value;
             const checkout = document.getElementById('inp-checkout').value;
             const duration = computeDurationParts(checkin, checkout);
@@ -1737,7 +1894,6 @@
             const checkinHTML = formatBilingualHTML(checkinParts.ar, checkinParts.en);
             const checkoutHTML = formatBilingualHTML(checkoutParts.ar, checkoutParts.en);
 
-            // المبلغ والعملة
             const rawAmount = parseFloat(document.getElementById('inp-amount').value);
             const currency = document.getElementById('inp-currency').value || 'EGP';
             const hasAmount = !isNaN(rawAmount) && rawAmount > 0;
@@ -1781,7 +1937,7 @@
         }
 
         // ---------------------------------------------------------
-        // 8. الحفظ + التجديد التلقائي لرقم الفاتورة + التصدير السريع
+        // 9. الحفظ + التجديد التلقائي لرقم الفاتورة + التصدير السريع
         // ---------------------------------------------------------
         function generateNextInvoiceNo() {
             const currentCode = document.getElementById('inp-invoice-no').value.trim();
@@ -1947,20 +2103,15 @@
                     return;
                 }
 
-                // 1. تصوير الفاتورة أولاً بدقة مطابقة 100% للمعاينة
                 const dataUrl = await renderInvoiceImage('png');
-
-                // 2. حفظ الفاتورة في الأرشيف و Google Sheets
                 const result = await coreSaveInvoice();
                 if (!result.saved) return;
 
-                // 3. تنزيل صورة PNG للواتساب
                 const link = document.createElement('a');
                 link.download = `Infinity-Travel-${invNo}.png`;
                 link.href = dataUrl;
                 link.click();
 
-                // 4. الانتقال التلقائي للفاتورة الجديدة برقم متجدد
                 handlePostSaveTransition(result.invId, result.synced);
             } catch (err) {
                 console.error(err);
@@ -1979,7 +2130,7 @@
         }
 
         // ---------------------------------------------------------
-        // 9. الأرشيف والمثال التجريبي والمسح والتراجع
+        // 10. الأرشيف والمثال التجريبي والمسح والتراجع
         // ---------------------------------------------------------
         function openArchiveModal() {
             renderArchiveList();
@@ -2188,7 +2339,7 @@
         }
 
         // ---------------------------------------------------------
-        // 10. محرك التصدير الفائق (html-to-image مطابق 100% للعرض)
+        // 11. محرك التصدير الفائق (html-to-image مطابق 100% للعرض)
         // ---------------------------------------------------------
         async function renderInvoiceImage(format = 'png') {
             const paper = document.getElementById('invoice-paper');
@@ -2196,12 +2347,10 @@
             const prevTransform = scaleBox.style.transform;
             const prevHeight = scaleBox.style.height;
 
-            // الانتظار حتى اكتمال تحميل الخطوط
             if (document.fonts && document.fonts.ready) {
                 await document.fonts.ready;
             }
 
-            // إزالة التصغير مؤقتاً لتصوير الصفحة بأبعادها الكاملة A4 بدون أي تشويه
             scaleBox.style.transform = 'none';
             scaleBox.style.height = '1123px';
             await new Promise(r => setTimeout(r, 90));
@@ -2294,36 +2443,11 @@
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // ---------------------------------------------------------
-        // 11. تخصيص الأصول + تحجيم المعاينة
-        // ---------------------------------------------------------
         function toggleAssetsPanel() {
             const panel = document.getElementById('assets-panel');
             const chevron = document.getElementById('assets-chevron');
             panel.classList.toggle('hidden');
             chevron.classList.toggle('rotate-180');
-        }
-
-        function handleAssetUpload(event, target) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const src = e.target.result;
-                if (target === 'logo') {
-                    document.getElementById('inv-logo-container').innerHTML =
-                        `<img src="${src}" alt="Logo" class="max-w-[198px] max-h-[115px] object-contain">`;
-                } else if (target === 'stamp') {
-                    document.getElementById('inv-stamp-container').innerHTML =
-                        `<img src="${src}" alt="Stamp" class="w-[132px] h-[132px] object-contain">`;
-                } else if (target === 'signature') {
-                    document.getElementById('inv-sign-container').innerHTML =
-                        `<img src="${src}" alt="Signature" class="max-w-[160px] max-h-[54px] object-contain">`;
-                }
-                showToast('تم تحديث الصورة في الفاتورة بنجاح!', 'success');
-            };
-            reader.readAsDataURL(file);
         }
 
         function scaleInvoicePreview() {
@@ -2341,6 +2465,7 @@
         // 12. تهيئة التطبيق ببداية نظيفة وفارغة تماماً
         // ---------------------------------------------------------
         function initApp() {
+            initCompanyAssets();
             loadLocalStorage();
             updateArchiveBadge();
             setBookingType('cruise');
@@ -2378,7 +2503,6 @@
             scaleInvoicePreview();
             window.addEventListener('resize', scaleInvoicePreview);
 
-            // المزامنة التلقائية مع Google Sheets لجلب آخر رقم فاتورة
             syncFromGoogleSheets(false);
         }
 
