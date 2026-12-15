@@ -340,217 +340,48 @@
                     </div>
                 </div>
 
-                <!-- شريط التقدم -->
-                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="readiness-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
-                </div>
-
-                <!-- تنبيه ذكي يوضح وضع اللغة المختار -->
-                <div id="lang-mode-hint" class="flex items-center justify-between gap-2 bg-blue-50/80 border border-blue-100 rounded-xl px-3 py-1.5 text-[11px] font-bold text-blue-900">
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-info text-blue-600"></i>
-                        <span id="lang-mode-hint-text">الوضع الحالي: ثنائي اللغة (عربي + إنجليزي معاً)</span>
-                    </span>
-                    <span id="lang-mode-badge" class="px-2 py-0.5 rounded-md bg-white border border-blue-200 text-blue-800 text-[10px] font-extrabold">AR + EN</span>
-                </div>
-
-                <!-- نوع الحجز -->
-                <div class="grid grid-cols-3 gap-2 pt-0.5">
-                    <button type="button" onclick="setBookingType('cruise')" id="btn-type-cruise"
-                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-[#0b2253] text-white border-[#0b2253] shadow-md">
-                        <i class="fa-solid fa-ship"></i>
-                        <span>نايل كروز</span>
-                    </button>
-                    <button type="button" onclick="setBookingType('hotel')" id="btn-type-hotel"
-                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-blue-300">
-                        <i class="fa-solid fa-hotel"></i>
-                        <span>فندق / منتجع</span>
-                    </button>
-                    <button type="button" onclick="setBookingType('trip')" id="btn-type-trip"
-                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-blue-300">
-                        <i class="fa-solid fa-plane-departure"></i>
-                        <span>رحلة / باكدج</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- كارت 1: بيانات الفاتورة والعميل -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs"><i class="fa-solid fa-user-tie"></i></span>
-                        بيانات الفاتورة والعميل
-                    </h2>
-                    <button type="button" onclick="generateNextInvoiceNo()"
-                        class="text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg transition">
-                        <i class="fa-solid fa-rotate ml-1"></i> رقم جديد (+1)
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">رقم الفاتورة (يتجدد تلقائياً)</label>
-                        <input type="text" id="inp-invoice-no" value="" dir="ltr"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-extrabold text-blue-900 bg-slate-50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الإصدار (تلقائي اليوم)</label>
-                        <input type="date" id="inp-issue-date"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-slate-700">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">اسم العميل <span class="text-rose-500">*</span></label>
-                        <input type="text" id="inp-client-name" value=""
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold placeholder:font-normal placeholder:text-slate-400"
-                            placeholder="اكتب اسم العميل هنا...">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف / واتساب <span class="text-rose-500">*</span></label>
-                        <input type="tel" id="inp-client-phone" value="" dir="ltr"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-right placeholder:font-normal placeholder:text-slate-400"
-                            placeholder="01xxxxxxxxx">
-                    </div>
-                </div>
-            </div>
-
-            <!-- كارت 2: تفاصيل الحجز وعدد الأفراد والتواريخ -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center text-xs"><i class="fa-solid fa-suitcase-rolling"></i></span>
-                        تفاصيل الحجز وعدد الأفراد والتواريخ
-                    </h2>
-                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
-                        <i class="fa-solid fa-bolt ml-1"></i> اختيار سريع
-                    </span>
-                </div>
-
-                <!-- اختصارات سريعة لأشهر المراكب / الفنادق / الرحلات -->
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-400 mb-1.5">اختصارات سريعة (تملأ العربي والإنجليزي بضغطة):</label>
-                    <div id="quick-presets-container" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <!-- اسم المركب / الفندق / الرحلة (تُبرز الخانة المناسبة للغة المختارة تلقائياً) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div id="wrap-inp-item-en" class="transition-all">
-                        <label id="lbl-inp-item-en" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (إنجليزي)</label>
-                        <input type="text" id="inp-item-en" value="" dir="ltr"
-                            placeholder="e.g. Jazz Crown Prince"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold placeholder:font-normal placeholder:text-slate-400">
-                    </div>
-                    <div id="wrap-inp-item-ar" class="transition-all">
-                        <label id="lbl-inp-item-ar" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (عربي)</label>
-                        <input type="text" id="inp-item-ar" value=""
-                            placeholder="مثال: جاز كروان برنس"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold placeholder:font-normal placeholder:text-slate-400">
-                    </div>
-                </div>
-
-                <!-- نوع الكابينة / الغرفة + خط الرحلة / الإقامة -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label id="lbl-inp-unit" class="block text-xs font-bold text-slate-600 mb-1">نوع الكابينة</label>
-                        <select id="inp-unit-select"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white">
-                        </select>
-                    </div>
-                    <div>
-                        <label id="lbl-inp-route" class="block text-xs font-bold text-slate-600 mb-1">خط الرحلة</label>
-                        <select id="inp-route-select"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white">
-                        </select>
-                    </div>
-                </div>
-
-                <!-- حقول مخصصة في حالة اختيار "أخرى (إدخال يدوي)" -->
-                <div id="custom-unit-box" class="hidden grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <input type="text" id="inp-custom-unit-ar" placeholder="النوع بالعربي" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
-                    <input type="text" id="inp-custom-unit-en" placeholder="Type in English" dir="ltr" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
-                </div>
-                <div id="custom-route-box" class="hidden grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <input type="text" id="inp-custom-route-ar" placeholder="المسار/الإقامة بالعربي" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
-                    <input type="text" id="inp-custom-route-en" placeholder="Route/Board in English" dir="ltr" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
-                </div>
-
-                <!-- عدد الأفراد (بالغين + أطفال) مع أزرار اختيار سريع -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="text-xs font-extrabold text-[#0b2253] flex items-center gap-1.5">
-                            <i class="fa-solid fa-users text-blue-600"></i>
-                            <span>عدد الأفراد (Guests)</span>
-                        </label>
-                        <div class="flex flex-wrap items-center gap-1">
-                            <button type="button" onclick="setQuickGuests(1, 0)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#0b2253] hover:text-white border border-slate-200 text-[11px] font-bold transition">فرد</button>
-                            <button type="button" onclick="setQuickGuests(2, 0)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#0b2253] hover:text-white border border-slate-200 text-[11px] font-bold transition">2 بالغين</button>
-                            <button type="button" onclick="setQuickGuests(2, 1)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#0b2253] hover:text-white border border-slate-200 text-[11px] font-bold transition">2 + طفل</button>
-                            <button type="button" onclick="setQuickGuests(2, 2)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#0b2253] hover:text-white border border-slate-200 text-[11px] font-bold transition">2 + طفلين</button>
-                            <button type="button" onclick="setQuickGuests(3, 0)" class="px-2 py-0.5 rounded-md bg-white hover:bg-[#0b2253] hover:text-white border border-slate-200 text-[11px] font-bold transition">3 بالغين</button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">بالغين (Adults)</label>
-                            <input type="number" id="inp-adults" value="2" min="1" max="50"
-                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold bg-white text-center" dir="ltr">
+                <!-- قسم الحسابات المالية الذكي: الإجمالي + المدفوع (العربون) + المتبقي التلقائي -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3">
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الإجمالي الكلي للحجز (Total) <span class="text-rose-500">*</span></label>
+                            <input type="number" id="inp-amount" value="" min="0" step="50" placeholder="0"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-base font-extrabold text-[#0b2253] bg-white placeholder:text-slate-300" dir="ltr">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-1">أطفال (Children)</label>
-                            <input type="number" id="inp-children" value="0" min="0" max="50"
-                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold bg-white text-center" dir="ltr">
+                            <label class="block text-xs font-bold text-slate-600 mb-1">العملة</label>
+                            <select id="inp-currency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold bg-white" dir="ltr">
+                                <option value="EGP" selected>EGP</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="SAR">SAR</option>
+                            </select>
                         </div>
                     </div>
-                </div>
 
-                <!-- تواريخ الدخول والخروج + أزرار سريعة لعدد الليالي -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الدخول (Check-in) <span class="text-rose-500">*</span></label>
-                        <input type="date" id="inp-checkin" value=""
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الخروج (Check-out) <span class="text-rose-500">*</span></label>
-                        <input type="date" id="inp-checkout" value=""
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold">
-                    </div>
-                </div>
+                    <!-- مدخل المدفوع (العربون) + أزرار النسب السريعة + المتبقي التلقائي -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-200/80">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-emerald-800">المدفوع / العربون (Paid)</label>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="applyDepositPercent(25)" title="25% عربون" class="px-1.5 py-0.5 rounded bg-white hover:bg-amber-500 hover:text-white border border-slate-200 text-[10px] font-extrabold transition">25%</button>
+                                    <button type="button" onclick="applyDepositPercent(50)" title="50% نصف المبلغ" class="px-1.5 py-0.5 rounded bg-white hover:bg-amber-500 hover:text-white border border-slate-200 text-[10px] font-extrabold transition">50%</button>
+                                    <button type="button" onclick="applyDepositPercent(100)" title="مدفوع بالكامل" class="px-1.5 py-0.5 rounded bg-emerald-100 hover:bg-emerald-600 hover:text-white text-emerald-800 text-[10px] font-extrabold transition">كامل</button>
+                                </div>
+                            </div>
+                            <input type="number" id="inp-paid-amount" value="" min="0" step="50" placeholder="اتركه فارغاً إذا مدفوع بالكامل"
+                                class="w-full px-3 py-2 rounded-xl border border-emerald-300 focus:border-emerald-600 outline-none text-sm font-extrabold text-emerald-800 bg-white placeholder:text-[11px] placeholder:font-semibold placeholder:text-slate-400" dir="ltr">
+                        </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2 text-xs font-bold text-blue-900">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[11px] text-blue-700">ليال سريعة:</span>
-                        <button type="button" onclick="applyQuickNights(3)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-blue-200 transition text-[11px]">3 ليال</button>
-                        <button type="button" onclick="applyQuickNights(4)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-blue-200 transition text-[11px]">4 ليال</button>
-                        <button type="button" onclick="applyQuickNights(7)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-blue-200 transition text-[11px]">7 ليال</button>
-                    </div>
-                    <span id="computed-duration-preview" dir="ltr" class="text-[11px] text-blue-800">اختر التواريخ</span>
-                </div>
-            </div>
-
-            <!-- كارت 3: المبلغ وطريقة الدفع وحالة الحجز -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-money-bill-wave"></i></span>
-                    المبلغ وطريقة الدفع وحالة الحجز
-                </h2>
-
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="col-span-2">
-                        <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ الإجمالي <span class="text-rose-500">*</span></label>
-                        <input type="number" id="inp-amount" value="" min="0" step="50" placeholder="0"
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-base font-extrabold text-[#0b2253] placeholder:text-slate-300" dir="ltr">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">العملة</label>
-                        <select id="inp-currency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold bg-white" dir="ltr">
-                            <option value="EGP" selected>EGP</option>
-                            <option value="USD">USD</option>
-                            <option value="EUR">EUR</option>
-                            <option value="SAR">SAR</option>
-                        </select>
+                        <div>
+                            <label class="block text-xs font-bold text-rose-800 mb-1">المتبقي للتحصيل (Remaining)</label>
+                            <div id="computed-remaining-box" dir="ltr"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-black text-slate-400 flex items-center justify-between">
+                                <span id="computed-remaining-val">0 EGP</span>
+                                <span id="computed-remaining-tag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">خالص</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -566,7 +397,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">حالة الحجز</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">حالة الحجز (تتحدث تلقائياً مع العربون)</label>
                         <select id="inp-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white">
                             <option value="confirmed" selected>حجز مؤكد (Confirmed)</option>
                             <option value="deposit">حجز بعربون (Deposit Paid)</option>
@@ -960,28 +791,28 @@
                                         <div class="col-ar-colon text-center font-extrabold">:</div>
                                         <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الدخول</div>
                                     </div>
-
-                                    <div class="inv-detail-row py-1.5">
-                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Check-out</div>
-                                        <div class="col-en-colon text-center font-extrabold">:</div>
-                                        <div id="out-checkout-val" class="col-val text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
-                                        <div class="col-ar-colon text-center font-extrabold">:</div>
-                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الخروج</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 6. صف الإجمالي وطريقة الدفع وحالة الحجز -->
-                            <div class="grid grid-cols-12 items-center gap-3 mt-2">
-                                <div class="col-span-5 rounded-2xl border-2 border-[#0b2253] overflow-hidden shadow-sm bg-white">
-                                    <div class="bg-gradient-to-r from-[#0b2253] to-[#1a4796] text-white px-4 py-1.5 flex items-center justify-center gap-2 text-[13.5px] font-extrabold leading-none">
+                            <!-- 6. صف الإجمالي (والمدفوع/المتبقي عند العربون) وطريقة الدفع وحالة الحجز -->
+                            <div class="grid grid-cols-12 items-stretch gap-3 mt-2">
+                                <div class="col-span-5 rounded-2xl border-2 border-[#0b2253] overflow-hidden shadow-sm bg-white flex flex-col justify-between">
+                                    <div class="bg-gradient-to-r from-[#0b2253] to-[#1a4796] text-white px-3 py-1.5 flex items-center justify-center gap-1.5 text-[13px] font-extrabold leading-none">
                                         <i class="fa-solid fa-coins text-blue-200"></i>
                                         <span id="lbl-total-ar" dir="rtl">الإجمالي</span>
                                         <span id="lbl-total-sep" class="opacity-70">/</span>
                                         <span id="lbl-total-en" class="font-inter">Total Amount</span>
                                     </div>
-                                    <div class="py-2 text-center">
-                                        <span id="out-total-amount" class="text-[26px] font-black text-[#0b2253] font-inter tracking-tight leading-none" dir="ltr">0 EGP</span>
+                                    <div id="out-total-main-wrap" class="py-2 text-center flex-1 flex items-center justify-center">
+                                        <span id="out-total-amount" class="text-[25px] font-black text-[#0b2253] font-inter tracking-tight leading-none" dir="ltr">0 EGP</span>
+                                    </div>
+                                    <!-- شريط تفصيل المدفوع والمتبقي (يظهر تلقائياً عند وجود عربون أو متبقي) -->
+                                    <div id="out-payment-breakdown" class="hidden grid grid-cols-2 border-t border-blue-200 bg-slate-50/90 text-center divide-x divide-blue-200" dir="ltr">
+                                        <div class="py-1 px-1.5 bg-emerald-50/80">
+                                            <div id="lbl-paid-sub" class="text-[9.5px] font-extrabold text-emerald-700 leading-tight">المدفوع / Paid</div>
+                                            <div id="out-paid-amount" class="text-[12.5px] font-black text-emerald-800 leading-tight mt-0.5">0 EGP</div>
+                                        </div>
+                                        <div class="py-1 px-1.5 bg-rose-50/80">
+                                            <div id="lbl-rem-sub" class="text-[9.5px] font-extrabold text-rose-700 leading-tight">المتبقي / Due</div>
+                                            <div id="out-remaining-amount" class="text-[12.5px] font-black text-rose-700 leading-tight mt-0.5">0 EGP</div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -991,8 +822,8 @@
                                     <div id="out-payment-badge" class="w-full flex justify-center mt-0.5"></div>
                                 </div>
 
-                                <div class="col-span-4">
-                                    <div id="out-status-box" class="rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm">
+                                <div class="col-span-4 flex items-center">
+                                    <div id="out-status-box" class="w-full h-full rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm">
                                         <div id="out-status-icon-wrap" class="w-8 h-8 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0">
                                             <i id="out-status-icon" class="fa-solid fa-check text-base"></i>
                                         </div>
@@ -1391,6 +1222,15 @@
             show('lbl-total-ar', isAr || isBi);
             show('lbl-total-sep', isBi);
             show('lbl-total-en', isEn || isBi);
+
+            const lblPaidSub = document.getElementById('lbl-paid-sub');
+            const lblRemSub = document.getElementById('lbl-rem-sub');
+            if (lblPaidSub) {
+                lblPaidSub.textContent = isAr ? 'المدفوع (عربون)' : (isEn ? 'Paid Amount' : 'المدفوع / Paid');
+            }
+            if (lblRemSub) {
+                lblRemSub.textContent = isAr ? 'المتبقي للتحصيل' : (isEn ? 'Remaining Due' : 'المتبقي / Due');
+            }
 
             show('lbl-pay-ar', isAr || isBi);
             show('lbl-pay-en', isEn || isBi);
@@ -1947,45 +1787,81 @@
         }
 
         // ---------------------------------------------------------
-        // 9. تحديث المعاينة الحية + QR Code مستقر 100%
+        // 8.5. الحساب المالي الذكي (الإجمالي / المدفوع / المتبقي)
         // ---------------------------------------------------------
-        function setPreviewText(id, value, isPlaceholder = false) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.textContent = value;
-            el.classList.toggle('empty-placeholder', isPlaceholder);
+        function formatMoneyValue(num, currency) {
+            const safeNum = Math.max(0, Number(num) || 0);
+            const displayNumber = safeNum.toLocaleString('en-US');
+            return currentInvoiceLang === 'ar'
+                ? `${displayNumber} ${CURRENCY_AR_MAP[currency] || currency}`
+                : `${displayNumber} ${currency}`;
         }
 
-        function setPreviewHTML(id, htmlValue, isPlaceholder = false) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.innerHTML = htmlValue;
-            el.classList.toggle('empty-placeholder', isPlaceholder);
-        }
+        function getFinancialSummary() {
+            const rawTotal = parseFloat(document.getElementById('inp-amount').value);
+            const total = !isNaN(rawTotal) && rawTotal > 0 ? rawTotal : 0;
 
-        function updateReadinessIndicator() {
-            const checks = [
-                document.getElementById('inp-client-name').value.trim().length > 0,
-                document.getElementById('inp-client-phone').value.trim().length > 0,
-                (document.getElementById('inp-item-en').value.trim().length > 0 || document.getElementById('inp-item-ar').value.trim().length > 0),
-                (document.getElementById('inp-checkin').value !== '' && document.getElementById('inp-checkout').value !== ''),
-                (parseFloat(document.getElementById('inp-amount').value) > 0)
-            ];
-            const done = checks.filter(Boolean).length;
-            const pct = (done / checks.length) * 100;
+            const paidInputEl = document.getElementById('inp-paid-amount');
+            const paidRawStr = paidInputEl ? paidInputEl.value.trim() : '';
+            const currency = document.getElementById('inp-currency').value || 'EGP';
 
-            const bar = document.getElementById('readiness-bar');
-            const pill = document.getElementById('readiness-pill');
-            if (bar) bar.style.width = `${pct}%`;
+            // إذا ترك الموظف خانة المدفوع فارغة، يُعتبر المبلغ مدفوعاً بالكامل
+            let paid = total;
+            let hasExplicitPaid = false;
 
-            if (pill) {
-                if (done === checks.length) {
-                    pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700';
-                    pill.innerHTML = '<i class="fa-solid fa-check ml-1"></i>جاهزة للاعتماد والتصدير';
-                } else {
-                    pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600';
-                    pill.textContent = `${done} / ${checks.length} حقول أساسية`;
+            if (paidRawStr !== '') {
+                const parsedPaid = parseFloat(paidRawStr);
+                if (!isNaN(parsedPaid) && parsedPaid >= 0) {
+                    paid = parsedPaid;
+                    hasExplicitPaid = true;
                 }
+            }
+
+            const remaining = Math.max(0, total - paid);
+            const isPartial = total > 0 && hasExplicitPaid && paid < total;
+
+            return {
+                total,
+                paid,
+                remaining,
+                currency,
+                isPartial,
+                hasExplicitPaid,
+                formattedTotal: formatMoneyValue(total, currency),
+                formattedPaid: formatMoneyValue(paid, currency),
+                formattedRemaining: formatMoneyValue(remaining, currency)
+            };
+        }
+
+        function applyDepositPercent(percent) {
+            const total = parseFloat(document.getElementById('inp-amount').value) || 0;
+            if (total <= 0) {
+                showToast('أدخل الإجمالي الكلي للحجز أولاً لحساب النسبة.', 'warning');
+                document.getElementById('inp-amount').focus();
+                return;
+            }
+            const paidInput = document.getElementById('inp-paid-amount');
+            const statusSelect = document.getElementById('inp-status');
+
+            if (percent >= 100) {
+                paidInput.value = '';
+                statusSelect.value = 'confirmed';
+            } else {
+                paidInput.value = Math.round((total * percent) / 100);
+                statusSelect.value = 'deposit';
+            }
+            updateInvoicePreview();
+        }
+
+        function handleFinancialAutoStatus() {
+            const fin = getFinancialSummary();
+            const statusSelect = document.getElementById('inp-status');
+            if (!statusSelect) return;
+
+            if (fin.isPartial && statusSelect.value === 'confirmed') {
+                statusSelect.value = 'deposit';
+            } else if (!fin.isPartial && fin.total > 0 && statusSelect.value === 'deposit' && !fin.hasExplicitPaid) {
+                statusSelect.value = 'confirmed';
             }
         }
 
@@ -2186,22 +2062,66 @@
             const checkinHTML = formatLocalizedHTML(checkinParts.ar, checkinParts.en);
             const checkoutHTML = formatLocalizedHTML(checkoutParts.ar, checkoutParts.en);
 
-            const rawAmount = parseFloat(document.getElementById('inp-amount').value);
-            const currency = document.getElementById('inp-currency').value || 'EGP';
-            const hasAmount = !isNaN(rawAmount) && rawAmount > 0;
-            const displayNumber = hasAmount ? rawAmount.toLocaleString('en-US') : '0';
-            const formattedAmount = currentInvoiceLang === 'ar'
-                ? `${displayNumber} ${CURRENCY_AR_MAP[currency] || currency}`
-                : `${displayNumber} ${currency}`;
-
+            // الحساب المالي الذكي (الإجمالي / المدفوع / المتبقي)
+            const fin = getFinancialSummary();
             const amountEl = document.getElementById('out-total-amount');
+            const mainWrapEl = document.getElementById('out-total-main-wrap');
+            const breakdownEl = document.getElementById('out-payment-breakdown');
+            const paidOutEl = document.getElementById('out-paid-amount');
+            const remOutEl = document.getElementById('out-remaining-amount');
+
+            // تحديث صندوق المتبقي في لوحة الإدخال
+            const formRemBox = document.getElementById('computed-remaining-box');
+            const formRemVal = document.getElementById('computed-remaining-val');
+            const formRemTag = document.getElementById('computed-remaining-tag');
+
+            if (formRemVal && formRemTag && formRemBox) {
+                formRemVal.textContent = `${fin.remaining.toLocaleString('en-US')} ${fin.currency}`;
+                if (fin.total === 0) {
+                    formRemBox.className = 'w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-black text-slate-400 flex items-center justify-between';
+                    formRemTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+                    formRemTag.textContent = 'بانتظار الإجمالي';
+                } else if (fin.isPartial) {
+                    formRemBox.className = 'w-full px-3 py-2 rounded-xl border border-rose-300 bg-rose-50/70 text-sm font-black text-rose-700 flex items-center justify-between';
+                    formRemTag.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white';
+                    formRemTag.textContent = fin.paid === 0 ? 'لم يُدفع بعد' : 'عربون / متبقي';
+                } else {
+                    formRemBox.className = 'w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/70 text-sm font-black text-emerald-700 flex items-center justify-between';
+                    formRemTag.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white';
+                    formRemTag.textContent = 'خالص بالكامل';
+                }
+            }
+
             if (amountEl) {
                 amountEl.dir = currentInvoiceLang === 'ar' ? 'rtl' : 'ltr';
-                amountEl.textContent = formattedAmount;
+                amountEl.textContent = fin.formattedTotal;
+            }
+
+            // إظهار شريط المدفوع والمتبقي داخل الفاتورة عند وجود عربون أو اختيار حالة "حجز بعربون"
+            const status = document.getElementById('inp-status').value;
+            const showBreakdown = fin.isPartial || (status === 'deposit' && fin.total > 0);
+
+            if (breakdownEl && mainWrapEl && amountEl) {
+                if (showBreakdown) {
+                    breakdownEl.classList.remove('hidden');
+                    mainWrapEl.className = 'py-1 text-center flex-1 flex items-center justify-center';
+                    amountEl.className = 'text-[20px] font-black text-[#0b2253] font-inter tracking-tight leading-none';
+                    if (paidOutEl) {
+                        paidOutEl.dir = currentInvoiceLang === 'ar' ? 'rtl' : 'ltr';
+                        paidOutEl.textContent = fin.formattedPaid;
+                    }
+                    if (remOutEl) {
+                        remOutEl.dir = currentInvoiceLang === 'ar' ? 'rtl' : 'ltr';
+                        remOutEl.textContent = fin.formattedRemaining;
+                    }
+                } else {
+                    breakdownEl.classList.add('hidden');
+                    mainWrapEl.className = 'py-2 text-center flex-1 flex items-center justify-center';
+                    amountEl.className = 'text-[25px] font-black text-[#0b2253] font-inter tracking-tight leading-none';
+                }
             }
 
             const payment = document.getElementById('inp-payment').value;
-            const status = document.getElementById('inp-status').value;
 
             document.getElementById('out-invoice-no').textContent = invNo;
             document.getElementById('out-issue-date').textContent = formatIssueDate(issueDate);
@@ -2230,7 +2150,10 @@
             document.getElementById('inv-qr-wrapper').style.visibility = showQr ? 'visible' : 'hidden';
 
             if (showQr) {
-                updateQRCode(invNo, clientName, itemEn || itemAr, guests.en, `${displayNumber} ${currency}`);
+                const qrAmountSummary = showBreakdown
+                    ? `${fin.total.toLocaleString('en-US')} ${fin.currency} (Paid: ${fin.paid.toLocaleString('en-US')} | Due: ${fin.remaining.toLocaleString('en-US')})`
+                    : `${fin.total.toLocaleString('en-US')} ${fin.currency}`;
+                updateQRCode(invNo, clientName, itemEn || itemAr, guests.en, qrAmountSummary);
             }
 
             updateReadinessIndicator();
@@ -2270,6 +2193,8 @@
             document.getElementById('inp-checkin').value = '';
             document.getElementById('inp-checkout').value = '';
             document.getElementById('inp-amount').value = '';
+            document.getElementById('inp-paid-amount').value = '';
+            document.getElementById('inp-status').value = 'confirmed';
             document.getElementById('inp-unit-select').value = '0';
             document.getElementById('inp-route-select').value = '0';
 
@@ -2304,6 +2229,7 @@
             currentStaff = document.getElementById('staff-name-input').value.trim() || 'موظف الحجز';
             const adults = parseInt(document.getElementById('inp-adults').value, 10) || 0;
             const children = parseInt(document.getElementById('inp-children').value, 10) || 0;
+            const fin = getFinancialSummary();
 
             const record = {
                 id: invId,
@@ -2321,8 +2247,10 @@
                 guestsText: formatGuestsParts(adults, children).plain,
                 checkin: document.getElementById('inp-checkin').value,
                 checkout: document.getElementById('inp-checkout').value,
-                amount: parseFloat(document.getElementById('inp-amount').value) || 0,
-                currency: document.getElementById('inp-currency').value || 'EGP',
+                amount: fin.total,
+                paidAmount: fin.paid,
+                remainingAmount: fin.remaining,
+                currency: fin.currency,
                 payment: document.getElementById('inp-payment').value,
                 status: document.getElementById('inp-status').value,
                 staff: currentStaff,
@@ -2485,9 +2413,15 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2.5">
-                        <span class="text-sm font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl font-inter" dir="ltr">
-                            ${(Number(inv.amount) || 0).toLocaleString('en-US')} ${escapeHtml(inv.currency || 'EGP')}
-                        </span>
+                        <div class="text-left">
+                            <span class="text-sm font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl font-inter block" dir="ltr">
+                                ${(Number(inv.amount) || 0).toLocaleString('en-US')} ${escapeHtml(inv.currency || 'EGP')}
+                            </span>
+                            ${(Number(inv.remainingAmount) > 0) ? `
+                                <span class="text-[10.5px] font-extrabold text-rose-700 block mt-0.5 text-center" dir="ltr">
+                                    متبقي: ${(Number(inv.remainingAmount)).toLocaleString('en-US')} ${escapeHtml(inv.currency || 'EGP')}
+                                </span>` : ''}
+                        </div>
                         <button type="button" onclick="loadInvoiceFromArchive('${escapeHtml(inv.id)}')"
                             class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
                             <i class="fa-solid fa-eye ml-1"></i> تحميل
@@ -2519,6 +2453,11 @@
             document.getElementById('inp-checkin').value = inv.checkin || '';
             document.getElementById('inp-checkout').value = inv.checkout || '';
             document.getElementById('inp-amount').value = inv.amount || '';
+            if (inv.paidAmount !== undefined && Number(inv.paidAmount) < Number(inv.amount)) {
+                document.getElementById('inp-paid-amount').value = inv.paidAmount;
+            } else {
+                document.getElementById('inp-paid-amount').value = '';
+            }
             document.getElementById('inp-currency').value = inv.currency || 'EGP';
             document.getElementById('inp-payment').value = inv.payment || 'instapay';
             document.getElementById('inp-status').value = inv.status || 'confirmed';
@@ -2545,12 +2484,13 @@
             document.getElementById('inp-checkin').value = '2026-12-14';
             document.getElementById('inp-checkout').value = '2026-12-18';
             document.getElementById('inp-amount').value = '50900';
+            document.getElementById('inp-paid-amount').value = '20000';
             document.getElementById('inp-currency').value = 'EGP';
             document.getElementById('inp-payment').value = 'instapay';
-            document.getElementById('inp-status').value = 'confirmed';
+            document.getElementById('inp-status').value = 'deposit';
 
             updateInvoicePreview();
-            showToast('تم تعبئة مثال تجريبي للمعاينة (جرّب تبديل اللغة من الأعلى!).', 'info');
+            showToast('تم تعبئة مثال تجريبي بحجز بعربون (مدفوع 20,000 ومتبقي 30,900)!', 'info');
         }
 
         function captureFormState() {
@@ -2574,6 +2514,7 @@
                 checkin: document.getElementById('inp-checkin').value,
                 checkout: document.getElementById('inp-checkout').value,
                 amount: document.getElementById('inp-amount').value,
+                paidAmount: document.getElementById('inp-paid-amount').value,
                 currency: document.getElementById('inp-currency').value,
                 payment: document.getElementById('inp-payment').value,
                 status: document.getElementById('inp-status').value
@@ -2607,6 +2548,7 @@
             document.getElementById('inp-checkin').value = '';
             document.getElementById('inp-checkout').value = '';
             document.getElementById('inp-amount').value = '';
+            document.getElementById('inp-paid-amount').value = '';
 
             updateUndoButtonState();
             updateInvoicePreview();
@@ -2636,6 +2578,7 @@
             document.getElementById('inp-checkin').value = s.checkin;
             document.getElementById('inp-checkout').value = s.checkout;
             document.getElementById('inp-amount').value = s.amount;
+            document.getElementById('inp-paid-amount').value = s.paidAmount || '';
             document.getElementById('inp-currency').value = s.currency;
             document.getElementById('inp-payment').value = s.payment;
             document.getElementById('inp-status').value = s.status;
@@ -2744,16 +2687,22 @@
 
             const invNo = document.getElementById('inp-invoice-no').value.trim();
             const client = document.getElementById('inp-client-name').value.trim();
-            const amount = document.getElementById('out-total-amount').textContent.trim();
+            const fin = getFinancialSummary();
             const guestsParts = formatGuestsParts(document.getElementById('inp-adults').value, document.getElementById('inp-children').value);
 
             let msg = '';
             if (currentInvoiceLang === 'en') {
                 const itemEn = document.getElementById('inp-item-en').value.trim() || document.getElementById('inp-item-ar').value.trim() || '—';
-                msg = `Hello ${client} 🌟\nPlease find attached your booking invoice from *Infinity Travel*.\n\n• Invoice No: ${invNo}\n• Booking: ${itemEn}\n• Guests: ${guestsParts.en}\n• Total Amount: ${amount}\n\nWe wish you a wonderful trip! ✨`;
+                const moneyLines = fin.isPartial
+                    ? `• Total Amount: ${fin.formattedTotal}\n• Paid (Deposit): ${fin.formattedPaid}\n• Remaining Balance: ${fin.formattedRemaining}`
+                    : `• Total Amount: ${fin.formattedTotal}`;
+                msg = `Hello ${client} 🌟\nPlease find attached your booking invoice from *Infinity Travel*.\n\n• Invoice No: ${invNo}\n• Booking: ${itemEn}\n• Guests: ${guestsParts.en}\n${moneyLines}\n\nWe wish you a wonderful trip! ✨`;
             } else {
                 const itemAr = document.getElementById('inp-item-ar').value.trim() || document.getElementById('inp-item-en').value.trim() || '—';
-                msg = `أهلاً بك ${client} 🌹\nمرفق لحضرتك فاتورة الحجز من شركة *Infinity Travel*\n\n• رقم الفاتورة: ${invNo}\n• الحجز: ${itemAr}\n• عدد الأفراد: ${guestsParts.ar}\n• الإجمالي: ${amount}\n\nنتمنى لحضرتك رحلة سعيدة ✨`;
+                const moneyLines = fin.isPartial
+                    ? `• الإجمالي الكلي: ${fin.formattedTotal}\n• المدفوع (عربون): ${fin.formattedPaid}\n• المتبقي للتحصيل: ${fin.formattedRemaining}`
+                    : `• الإجمالي: ${fin.formattedTotal}`;
+                msg = `أهلاً بك ${client} 🌹\nمرفق لحضرتك فاتورة الحجز من شركة *Infinity Travel*\n\n• رقم الفاتورة: ${invNo}\n• الحجز: ${itemAr}\n• عدد الأفراد: ${guestsParts.ar}\n${moneyLines}\n\nنتمنى لحضرتك رحلة سعيدة ✨`;
             }
 
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -2792,15 +2741,21 @@
                 'inp-invoice-no', 'inp-issue-date', 'inp-client-name', 'inp-client-phone',
                 'inp-item-en', 'inp-item-ar', 'inp-custom-unit-ar', 'inp-custom-unit-en',
                 'inp-custom-route-ar', 'inp-custom-route-en', 'inp-adults', 'inp-children',
-                'inp-checkin', 'inp-checkout', 'inp-amount', 'inp-currency', 'inp-payment',
+                'inp-checkin', 'inp-checkout', 'inp-amount', 'inp-paid-amount', 'inp-currency', 'inp-payment',
                 'inp-status', 'chk-show-stamp', 'chk-show-sign', 'chk-show-qr'
             ];
 
             liveInputs.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                el.addEventListener('input', updateInvoicePreview);
-                el.addEventListener('change', updateInvoicePreview);
+                el.addEventListener('input', () => {
+                    if (id === 'inp-amount' || id === 'inp-paid-amount') handleFinancialAutoStatus();
+                    updateInvoicePreview();
+                });
+                el.addEventListener('change', () => {
+                    if (id === 'inp-amount' || id === 'inp-paid-amount') handleFinancialAutoStatus();
+                    updateInvoicePreview();
+                });
             });
 
             document.getElementById('inp-unit-select').addEventListener('change', () => {
