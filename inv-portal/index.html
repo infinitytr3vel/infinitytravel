@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- منع أرشفة صفحة الموظفين في محركات البحث -->
     <meta name="robots" content="noindex, nofollow">
-    <title>بوابة فواتير Infinity Travel | الإصدار النهائي الذكي</title>
+    <title>بوابة فواتير Infinity Travel | الإصدار النهائي الكامل</title>
 
     <!-- خطوط جوجل مع crossorigin="anonymous" لضمان التصدير الدقيق للصور وملفات PDF -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -258,15 +258,15 @@
                     <i class="fa-solid fa-language text-blue-700 text-sm"></i>
                     <span>لغة الفاتورة:</span>
                 </span>
-                <button type="button" id="btn-lang-ar" onclick="setInvoiceLanguage('ar')"
+                <button type="button" id="btn-lang-ar" onclick="setInvoiceLanguage('ar', true)"
                     class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0b2253]">
                     <span>عربي فقط</span>
                 </button>
-                <button type="button" id="btn-lang-en" onclick="setInvoiceLanguage('en')"
+                <button type="button" id="btn-lang-en" onclick="setInvoiceLanguage('en', true)"
                     class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0b2253] font-inter">
                     <span>English Only</span>
                 </button>
-                <button type="button" id="btn-lang-bilingual" onclick="setInvoiceLanguage('bilingual')"
+                <button type="button" id="btn-lang-bilingual" onclick="setInvoiceLanguage('bilingual', true)"
                     class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-[#0b2253] text-white shadow-sm">
                     <i class="fa-solid fa-globe text-cyan-300 text-[11px]"></i>
                     <span>اللغتين معاً</span>
@@ -308,7 +308,7 @@
          ========================================================= -->
     <main class="max-w-[1600px] mx-auto p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-        <!-- القسم الأيمن: نموذج إدخال البيانات الذكي (5 أعمدة) -->
+        <!-- القسم الأيمن: نموذج إدخال البيانات الذكي الكامل (5 أعمدة) -->
         <section class="xl:col-span-5 space-y-4">
 
             <!-- شريط جاهزية الفاتورة + نوع الحجز + أزرار التحكم السريعة -->
@@ -340,7 +340,188 @@
                     </div>
                 </div>
 
-                <!-- قسم الحسابات المالية الذكي: الإجمالي + المدفوع (العربون) + المتبقي التلقائي -->
+                <!-- أزرار اختيار نوع الحجز -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button type="button" id="btn-type-cruise" onclick="setBookingType('cruise')"
+                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-[#0b2253] text-white border-[#0b2253] shadow-md">
+                        <i class="fa-solid fa-ship"></i>
+                        <span>نايل كروز</span>
+                    </button>
+                    <button type="button" id="btn-type-hotel" onclick="setBookingType('hotel')"
+                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-blue-300">
+                        <i class="fa-solid fa-hotel"></i>
+                        <span>فنادق</span>
+                    </button>
+                    <button type="button" id="btn-type-trip" onclick="setBookingType('trip')"
+                        class="type-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-blue-300">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        <span>رحلات / باكدج</span>
+                    </button>
+                </div>
+
+                <!-- مؤشر وضع اللغة النشط -->
+                <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px] font-bold text-[#0b2253]">
+                    <span id="lang-mode-hint-text">الوضع الحالي: ثنائي اللغة (عربي + إنجليزي معاً)</span>
+                    <span id="lang-mode-badge" class="px-2 py-0.5 rounded-md bg-[#0b2253] text-white font-inter text-[10px]">AR + EN</span>
+                </div>
+            </div>
+
+            <!-- كارت 1: بيانات الفاتورة والعميل -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs"><i class="fa-solid fa-user-check"></i></span>
+                        بيانات الفاتورة والعميل
+                    </h2>
+                    <button type="button" onclick="generateNextInvoiceNo()" title="توليد الرقم التسلسلي التالي"
+                        class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg transition">
+                        <i class="fa-solid fa-arrows-rotate ml-1"></i> رقم جديد
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">رقم الفاتورة (تلقائي)</label>
+                        <input type="text" id="inp-invoice-no" value="IT-2026-1291" dir="ltr"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-extrabold text-[#0b2253] bg-slate-50 font-inter">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ إصدار الفاتورة</label>
+                        <input type="date" id="inp-issue-date" dir="ltr"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold text-slate-700">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">اسم العميل <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inp-client-name" value="" placeholder="مثال: أ / أحمد عادل الشافعي"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold placeholder:text-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">رقم هاتف العميل (واتساب) <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="inp-client-phone" value="" placeholder="010xxxxxxxx" dir="ltr"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold font-inter placeholder:text-slate-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- كارت 2: تفاصيل الرحلة وعدد الأفراد والتواريخ -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center text-xs"><i class="fa-solid fa-compass"></i></span>
+                        تفاصيل الرحلة والإقامة
+                    </h2>
+                    <span class="text-[11px] font-bold text-slate-400">اختر من المقترحات السريعة</span>
+                </div>
+
+                <!-- مقترحات سريعة لاسم الفندق / الكروز / الرحلة -->
+                <div id="quick-presets-container" class="flex flex-wrap gap-1.5"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div id="wrap-inp-item-en" class="transition-all">
+                        <label id="lbl-inp-item-en" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (إنجليزي)</label>
+                        <input type="text" id="inp-item-en" value="" placeholder="e.g. Jazz Crown Prince" dir="ltr"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold font-inter placeholder:text-slate-300">
+                    </div>
+                    <div id="wrap-inp-item-ar" class="transition-all">
+                        <label id="lbl-inp-item-ar" class="block text-xs font-bold text-slate-600 mb-1">اسم النايل كروز (عربي)</label>
+                        <input type="text" id="inp-item-ar" value="" placeholder="مثال: جاز كروان برنس"
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold placeholder:text-slate-300">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label id="lbl-inp-unit" class="block text-xs font-bold text-slate-600 mb-1">نوع الكابينة</label>
+                        <select id="inp-unit-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white"></select>
+                        <div id="custom-unit-box" class="hidden mt-2 space-y-1.5">
+                            <input type="text" id="inp-custom-unit-ar" placeholder="النوع بالعربية" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+                            <input type="text" id="inp-custom-unit-en" placeholder="Type in English" dir="ltr" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold font-inter">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label id="lbl-inp-route" class="block text-xs font-bold text-slate-600 mb-1">خط الرحلة</label>
+                        <select id="inp-route-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold bg-white"></select>
+                        <div id="custom-route-box" class="hidden mt-2 space-y-1.5">
+                            <input type="text" id="inp-custom-route-ar" placeholder="الوجهة بالعربية" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+                            <input type="text" id="inp-custom-route-en" placeholder="Route in English" dir="ltr" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold font-inter">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- عدد الأفراد (البالغين والأطفال) -->
+                <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-[#0b2253] flex items-center gap-1.5">
+                            <i class="fa-solid fa-users text-blue-600"></i>
+                            <span>عدد الأفراد (بالغين / أطفال):</span>
+                        </label>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="setQuickGuests(1, 0)" class="px-2 py-0.5 rounded bg-white hover:bg-blue-600 hover:text-white border border-blue-200 text-[11px] font-bold transition">1 فرد</button>
+                            <button type="button" onclick="setQuickGuests(2, 0)" class="px-2 py-0.5 rounded bg-white hover:bg-blue-600 hover:text-white border border-blue-200 text-[11px] font-bold transition">2 بالغين</button>
+                            <button type="button" onclick="setQuickGuests(2, 1)" class="px-2 py-0.5 rounded bg-white hover:bg-blue-600 hover:text-white border border-blue-200 text-[11px] font-bold transition">2 + طفل</button>
+                            <button type="button" onclick="setQuickGuests(2, 2)" class="px-2 py-0.5 rounded bg-white hover:bg-blue-600 hover:text-white border border-blue-200 text-[11px] font-bold transition">عائلة (2+2)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">عدد البالغين (Adults)</label>
+                            <input type="number" id="inp-adults" value="2" min="1" max="50" dir="ltr"
+                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold text-center bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">عدد الأطفال (Children)</label>
+                            <input type="number" id="inp-children" value="0" min="0" max="30" dir="ltr"
+                                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold text-center bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التواريخ + أزرار الليالي السريعة -->
+                <div class="space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الدخول (Check-in) <span class="text-rose-500">*</span></label>
+                            <input type="date" id="inp-checkin" value="" dir="ltr"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الخروج (Check-out) <span class="text-rose-500">*</span></label>
+                            <input type="date" id="inp-checkout" value="" dir="ltr"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
+                        <span class="text-[11px] font-bold text-slate-500">تحديد سريع للمدة:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyQuickNights(0)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-[11px] font-bold transition">يوم واحد</button>
+                            <button type="button" onclick="applyQuickNights(2)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-[11px] font-bold transition">ليلتان</button>
+                            <button type="button" onclick="applyQuickNights(3)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-[11px] font-bold transition">3 ليالٍ</button>
+                            <button type="button" onclick="applyQuickNights(4)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-[11px] font-bold transition">4 ليالٍ</button>
+                            <button type="button" onclick="applyQuickNights(7)" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-600 hover:text-white border border-slate-200 text-[11px] font-bold transition">7 ليالٍ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-900"><i class="fa-regular fa-clock ml-1 text-blue-600"></i> المدة المحسوبة تلقائياً:</span>
+                    <span id="computed-duration-preview" class="font-extrabold text-[#0b2253]">اختر التواريخ</span>
+                </div>
+            </div>
+
+            <!-- كارت 3: الحسابات المالية الذكية (الإجمالي + المدفوع / العربون + المتبقي) -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                <h2 class="text-sm font-extrabold text-[#0b2253] flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-money-bill-wave"></i></span>
+                    المبلغ المالي ونظام العربون وحالة الحجز
+                </h2>
+
+                <!-- قسم الحسابات المالية الذكي -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-3">
                     <div class="grid grid-cols-3 gap-2.5">
                         <div class="col-span-2">
@@ -791,6 +972,17 @@
                                         <div class="col-ar-colon text-center font-extrabold">:</div>
                                         <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الدخول</div>
                                     </div>
+
+                                    <div class="inv-detail-row py-1.5">
+                                        <div class="col-en-label font-extrabold text-[#0b2253] font-inter">Check-out</div>
+                                        <div class="col-en-colon text-center font-extrabold">:</div>
+                                        <div id="out-checkout-val" class="col-val text-center font-extrabold text-[#0b2253] text-[13px] px-1 leading-snug">—</div>
+                                        <div class="col-ar-colon text-center font-extrabold">:</div>
+                                        <div class="col-ar-label text-right font-extrabold text-[#0b2253]" dir="rtl">تاريخ الخروج</div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- 6. صف الإجمالي (والمدفوع/المتبقي عند العربون) وطريقة الدفع وحالة الحجز -->
                             <div class="grid grid-cols-12 items-stretch gap-3 mt-2">
                                 <div class="col-span-5 rounded-2xl border-2 border-[#0b2253] overflow-hidden shadow-sm bg-white flex flex-col justify-between">
@@ -1300,6 +1492,44 @@
             const sep = `<span class="mx-1.5 text-blue-400 font-normal">|</span>`;
 
             return enFirstInBilingual ? `${enSpan}${sep}${arSpan}` : `${arSpan}${sep}${enSpan}`;
+        }
+
+        function setPreviewText(elementId, text, isPlaceholder) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = text;
+            el.classList.toggle('empty-placeholder', Boolean(isPlaceholder));
+        }
+
+        function setPreviewHTML(elementId, html, isPlaceholder) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.innerHTML = html;
+            el.classList.toggle('empty-placeholder', Boolean(isPlaceholder));
+        }
+
+        function updateReadinessIndicator() {
+            const pill = document.getElementById('readiness-pill');
+            if (!pill) return;
+
+            const hasClient = Boolean((document.getElementById('inp-client-name').value || '').trim());
+            const hasPhone = Boolean((document.getElementById('inp-client-phone').value || '').trim());
+            const hasItem = Boolean((document.getElementById('inp-item-en').value || '').trim() || (document.getElementById('inp-item-ar').value || '').trim());
+            const hasDates = Boolean(document.getElementById('inp-checkin').value && document.getElementById('inp-checkout').value);
+            const hasAmount = (parseFloat(document.getElementById('inp-amount').value) || 0) > 0;
+
+            const score = [hasClient, hasPhone, hasItem, hasDates, hasAmount].filter(Boolean).length;
+
+            if (score === 5) {
+                pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800';
+                pill.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i> مكتملة وجاهزة (5 / 5)';
+            } else if (score >= 3) {
+                pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-800';
+                pill.textContent = `${score} / 5 حقول أساسية`;
+            } else {
+                pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600';
+                pill.textContent = `${score} / 5 حقول أساسية`;
+            }
         }
 
         // ---------------------------------------------------------
@@ -1913,7 +2143,7 @@
             const enSizeClass = isEn ? 'text-[16px] font-black font-inter' : 'text-[12px] font-bold font-inter';
 
             if (status === 'deposit') {
-                box.className = 'rounded-2xl border-2 border-[#d97706] bg-[#fffbeb] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
+                box.className = 'w-full h-full rounded-2xl border-2 border-[#d97706] bg-[#fffbeb] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#d97706] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-hand-holding-dollar text-sm';
                 arEl.className = 'text-[17px] font-black text-[#b45309]';
@@ -1923,7 +2153,7 @@
                 bannerAr.textContent = 'فاتورة حجز بعربون';
                 bannerEn.textContent = 'Deposit Booking Invoice';
             } else if (status === 'pending') {
-                box.className = 'rounded-2xl border-2 border-[#2563eb] bg-[#eff6ff] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
+                box.className = 'w-full h-full rounded-2xl border-2 border-[#2563eb] bg-[#eff6ff] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-clock text-sm';
                 arEl.className = 'text-[17px] font-black text-[#1d4ed8]';
@@ -1933,7 +2163,7 @@
                 bannerAr.textContent = 'فاتورة حجز مبدئي';
                 bannerEn.textContent = 'Proforma Invoice';
             } else {
-                box.className = 'rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
+                box.className = 'w-full h-full rounded-2xl border-2 border-[#16a34a] bg-[#f0fdf4] px-3 py-2 flex items-center justify-center gap-2.5 shadow-sm';
                 iconWrap.className = 'w-8 h-8 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0';
                 icon.className = 'fa-solid fa-check text-base';
                 arEl.className = 'text-[17px] font-black text-[#15803d]';
