@@ -842,21 +842,21 @@
                                     <!-- الفاصل العمودي -->
                                     <div class="w-[2px] h-[84px] bg-[#0b2253]/80 rounded-full shrink-0"></div>
 
-                                    <!-- بيانات التواصل -->
-                                    <div class="flex-1 px-2 space-y-2">
+                                    <!-- بيانات التواصل (محسّنة لتتناسق في جميع الأوضاع اللغوية) -->
+                                    <div class="flex-1 px-2 space-y-2.5">
                                         <div class="flex items-center gap-3">
                                             <div class="w-8 h-8 rounded-full bg-[#0b2253] text-white flex items-center justify-center shrink-0 shadow-sm">
                                                 <i class="fa-solid fa-phone text-xs"></i>
                                             </div>
-                                            <div class="text-[20px] font-extrabold text-[#0b2253] tracking-tight font-inter" dir="ltr">
+                                            <div class="text-[20px] font-extrabold text-[#0b2253] tracking-tight font-inter leading-none" dir="ltr">
                                                 01042959931 – 01233316877
                                             </div>
                                         </div>
-                                        <div class="flex items-start gap-3">
+                                        <div id="inv-address-row" class="flex items-start gap-3">
                                             <div class="w-8 h-8 rounded-full bg-[#0b2253] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                                                 <i class="fa-solid fa-location-dot text-xs"></i>
                                             </div>
-                                            <div class="leading-snug">
+                                            <div id="inv-address-texts" class="leading-snug">
                                                 <div id="inv-addr-ar" class="text-[16px] font-extrabold text-[#0b2253]" dir="rtl">
                                                     الغردقة – شارع مجمع البنوك – منطقة مبارك 2
                                                 </div>
@@ -1355,11 +1355,33 @@
                 if (el) el.style.display = visible ? '' : 'none';
             };
 
-            // العنوان في الترويسة
+            // تنسيق العنوان في الترويسة ليبدو متوازناً ومرتباً في كل وضع لغوي
             show('inv-addr-ar', isAr || isBi);
             show('inv-addr-en', isEn || isBi);
+            const addrRow = document.getElementById('inv-address-row');
             const addrAr = document.getElementById('inv-addr-ar');
-            if (addrAr) addrAr.style.textAlign = isAr ? 'right' : 'left';
+            const addrEn = document.getElementById('inv-addr-en');
+
+            if (addrRow) {
+                addrRow.className = isBi ? 'flex items-start gap-3' : 'flex items-center gap-3';
+                const iconBox = addrRow.querySelector('div:first-child');
+                if (iconBox) {
+                    iconBox.className = isBi
+                        ? 'w-8 h-8 rounded-full bg-[#0b2253] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm'
+                        : 'w-8 h-8 rounded-full bg-[#0b2253] text-white flex items-center justify-center shrink-0 shadow-sm';
+                }
+            }
+            if (addrAr) {
+                addrAr.style.textAlign = isAr ? 'right' : 'left';
+                addrAr.className = isAr
+                    ? 'text-[16.5px] font-extrabold text-[#0b2253] leading-snug'
+                    : 'text-[16px] font-extrabold text-[#0b2253]';
+            }
+            if (addrEn) {
+                addrEn.className = isEn
+                    ? 'text-[14.5px] font-extrabold text-[#0b2253] font-inter leading-snug tracking-tight'
+                    : 'text-[12.5px] font-bold text-[#0b2253]/90 font-inter';
+            }
 
             // البانر الرئيسي
             show('inv-banner-ar', isAr || isBi);
