@@ -479,6 +479,18 @@
                                 class="w-full px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-600 outline-none text-sm font-extrabold text-center bg-white">
                         </div>
                     </div>
+
+                    <!-- حاوية أعمار الأطفال الديناميكية (تظهر تلقائياً عند زيادة عدد الأطفال عن 0) -->
+                    <div id="children-ages-wrapper" class="hidden pt-2 border-t border-blue-200/80 space-y-2 animate-slide-down">
+                        <div class="flex items-center justify-between">
+                            <label class="text-[11px] font-extrabold text-blue-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-child-reaching text-cyan-600"></i>
+                                <span>أعمار الأطفال (بالسنوات):</span>
+                            </label>
+                            <span class="text-[10px] font-bold text-slate-500">يظهر تلقائياً في الفاتورة</span>
+                        </div>
+                        <div id="children-ages-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    </div>
                 </div>
 
                 <!-- التواريخ + أزرار الليالي السريعة -->
@@ -1881,13 +1893,83 @@
         function setQuickGuests(adults, children) {
             document.getElementById('inp-adults').value = adults;
             document.getElementById('inp-children').value = children;
+            renderChildrenAgeInputs();
             updateInvoicePreview();
         }
 
-        function formatGuestsParts(adultsVal, childrenVal) {
+        function getChildrenAgesArray() {
+            const inputs = document.querySelectorAll('#children-ages-container .child-age-input');
+            return Array.from(inputs).map(inp => inp.value.trim());
+        }
+
+        function renderChildrenAgeInputs(presetAges = null) {
+            const wrapper = document.getElementById('children-ages-wrapper');
+            const container = document.getElementById('children-ages-container');
+            const childrenInput = document.getElementById('inp-children');
+            if (!wrapper || !container || !childrenInput) return;
+
+            const count = Math.min(30, Math.max(0, parseInt(childrenInput.value, 10) || 0));
+
+            if (count === 0) {
+                wrapper.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+
+            const existingValues = Array.isArray(presetAges) ? presetAges : getChildrenAgesArray();
+            wrapper.classList.remove('hidden');
+
+            const ordinals = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+            let html = '';
+
+            for (let i = 0; i < count; i++) {
+                const labelAr = ordinals[i] ? `الطفل ${ordinals[i]}` : `طفل #${i + 1}`;
+                const val = existingValues[i] !== undefined && existingValues[i] !== null ? escapeHtml(existingValues[i]) : '';
+                html += `
+                    <div class="bg-white border border-blue-200 rounded-lg px-2 py-1.5 flex flex-col gap-1 shadow-xs">
+                        <label class="text-[10.5px] font-extrabold text-[#0b2253] flex items-center justify-between">
+                            <span>${labelAr}</span>
+                            <span class="text-[9.5px] font-inter text-slate-400">Age</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <input type="number" min="0" max="17" step="0.5" dir="ltr" value="${val}"
+                                placeholder="مثال: 5"
+                                oninput="updateInvoicePreview()"
+                                class="child-age-input w-full pl-2 pr-9 py-1 rounded border border-slate-200 focus:border-blue-600 outline-none text-xs font-extrabold text-center text-[#0b2253] bg-slate-50 focus:bg-white">
+                            <span class="absolute right-2 text-[10px] font-bold text-slate-400 pointer-events-none">سنة</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function formatArabicAge(rawAge) {
+            const num = parseFloat(rawAge);
+            if (isNaN(num) || num < 0) return escapeHtml(rawAge);
+            if (num === 0) return 'رضيع أقل من سنة';
+            if (num === 1) return 'سنة واحدة';
+            if (num === 2) return 'سنتان';
+            if (num >= 3 && num <= 10) return `${num} سنوات`;
+            return `${num} سنة`;
+        }
+
+        function formatEnglishAge(rawAge) {
+            const num = parseFloat(rawAge);
+            if (isNaN(num) || num < 0) return escapeHtml(rawAge);
+            if (num === 0) return 'Infant <1 yr';
+            if (num === 1) return '1 yr';
+            return `${num} yrs`;
+        }
+
+        function formatGuestsParts(adultsVal, childrenVal, agesArr = null) {
             const adults = Math.max(0, parseInt(adultsVal, 10) || 0);
             const children = Math.max(0, parseInt(childrenVal, 10) || 0);
             if (adults === 0 && children === 0) return { ar: '', en: '', plain: '—' };
+
+            const ages = Array.isArray(agesArr) ? agesArr : getChildrenAgesArray();
+            const validAges = ages.slice(0, children).filter(a => String(a || '').trim() !== '');
 
             const arParts = [];
             const enParts = [];
@@ -1899,8 +1981,16 @@
                 enParts.push(enAdult);
             }
             if (children > 0) {
-                const arChild = children === 1 ? 'طفل واحد' : (children === 2 ? 'طفلان' : `${children} أطفال`);
-                const enChild = children === 1 ? '1 Child' : `${children} Children`;
+                let arChild = children === 1 ? 'طفل واحد' : (children === 2 ? 'طفلان' : `${children} أطفال`);
+                let enChild = children === 1 ? '1 Child' : `${children} Children`;
+
+                if (validAges.length > 0) {
+                    const arAgesStr = validAges.map(formatArabicAge).join('، ');
+                    const enAgesStr = validAges.map(formatEnglishAge).join(', ');
+                    arChild += ` (${arAgesStr})`;
+                    enChild += ` (${enAgesStr})`;
+                }
+
                 arParts.push(arChild);
                 enParts.push(enChild);
             }
@@ -2442,6 +2532,7 @@
             document.getElementById('inp-custom-route-en').value = '';
             document.getElementById('inp-adults').value = '2';
             document.getElementById('inp-children').value = '0';
+            renderChildrenAgeInputs([]);
             document.getElementById('inp-checkin').value = '';
             document.getElementById('inp-checkout').value = '';
             document.getElementById('inp-amount').value = '';
@@ -2481,6 +2572,7 @@
             currentStaff = document.getElementById('staff-name-input').value.trim() || 'موظف الحجز';
             const adults = parseInt(document.getElementById('inp-adults').value, 10) || 0;
             const children = parseInt(document.getElementById('inp-children').value, 10) || 0;
+            const childrenAges = getChildrenAgesArray();
             const fin = getFinancialSummary();
 
             const record = {
@@ -2496,7 +2588,8 @@
                 routeIndex: parseInt(document.getElementById('inp-route-select').value, 10) || 0,
                 adults: adults,
                 children: children,
-                guestsText: formatGuestsParts(adults, children).plain,
+                childrenAges: childrenAges,
+                guestsText: formatGuestsParts(adults, children, childrenAges).plain,
                 checkin: document.getElementById('inp-checkin').value,
                 checkout: document.getElementById('inp-checkout').value,
                 amount: fin.total,
@@ -2659,7 +2752,7 @@
                         </div>
                         <div class="text-xs text-slate-500 font-semibold flex flex-wrap items-center gap-3">
                             <span><i class="fa-solid fa-suitcase text-blue-600 ml-1"></i>${escapeHtml(inv.itemAr || inv.itemEn || '—')}</span>
-                            <span><i class="fa-solid fa-users text-indigo-600 ml-1"></i>${escapeHtml(inv.guestsText || formatGuestsParts(inv.adults ?? 2, inv.children ?? 0).ar)}</span>
+                            <span><i class="fa-solid fa-users text-indigo-600 ml-1"></i>${escapeHtml(inv.guestsText || formatGuestsParts(inv.adults ?? 2, inv.children ?? 0, inv.childrenAges).ar)}</span>
                             <span><i class="fa-regular fa-calendar text-cyan-600 ml-1"></i>${escapeHtml(inv.checkin || '—')}</span>
                             <span><i class="fa-solid fa-user-pen text-purple-600 ml-1"></i>${escapeHtml(inv.staff || 'موظف')}</span>
                         </div>
@@ -2702,6 +2795,7 @@
             document.getElementById('inp-route-select').value = String(inv.routeIndex || 0);
             document.getElementById('inp-adults').value = inv.adults !== undefined ? inv.adults : 2;
             document.getElementById('inp-children').value = inv.children !== undefined ? inv.children : 0;
+            renderChildrenAgeInputs(inv.childrenAges || []);
             document.getElementById('inp-checkin').value = inv.checkin || '';
             document.getElementById('inp-checkout').value = inv.checkout || '';
             document.getElementById('inp-amount').value = inv.amount || '';
@@ -2732,7 +2826,8 @@
             document.getElementById('inp-unit-select').value = '0';
             document.getElementById('inp-route-select').value = '0';
             document.getElementById('inp-adults').value = '2';
-            document.getElementById('inp-children').value = '1';
+            document.getElementById('inp-children').value = '2';
+            renderChildrenAgeInputs(['6', '3']);
             document.getElementById('inp-checkin').value = '2026-12-14';
             document.getElementById('inp-checkout').value = '2026-12-18';
             document.getElementById('inp-amount').value = '50900';
@@ -2742,7 +2837,7 @@
             document.getElementById('inp-status').value = 'deposit';
 
             updateInvoicePreview();
-            showToast('تم تعبئة مثال تجريبي بحجز بعربون (مدفوع 20,000 ومتبقي 30,900)!', 'info');
+            showToast('تم تعبئة مثال تجريبي بحجز بعربون وأعمار الأطفال (6 سنوات و 3 سنوات)!', 'info');
         }
 
         function captureFormState() {
@@ -2763,6 +2858,7 @@
                 customRouteEn: document.getElementById('inp-custom-route-en').value,
                 adults: document.getElementById('inp-adults').value,
                 children: document.getElementById('inp-children').value,
+                childrenAges: getChildrenAgesArray(),
                 checkin: document.getElementById('inp-checkin').value,
                 checkout: document.getElementById('inp-checkout').value,
                 amount: document.getElementById('inp-amount').value,
@@ -2797,6 +2893,7 @@
             document.getElementById('inp-custom-route-en').value = '';
             document.getElementById('inp-adults').value = '2';
             document.getElementById('inp-children').value = '0';
+            renderChildrenAgeInputs([]);
             document.getElementById('inp-checkin').value = '';
             document.getElementById('inp-checkout').value = '';
             document.getElementById('inp-amount').value = '';
@@ -2827,6 +2924,7 @@
             document.getElementById('inp-custom-route-en').value = s.customRouteEn;
             document.getElementById('inp-adults').value = s.adults;
             document.getElementById('inp-children').value = s.children;
+            renderChildrenAgeInputs(s.childrenAges || []);
             document.getElementById('inp-checkin').value = s.checkin;
             document.getElementById('inp-checkout').value = s.checkout;
             document.getElementById('inp-amount').value = s.amount;
@@ -3001,10 +3099,12 @@
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.addEventListener('input', () => {
+                    if (id === 'inp-children') renderChildrenAgeInputs();
                     if (id === 'inp-amount' || id === 'inp-paid-amount') handleFinancialAutoStatus();
                     updateInvoicePreview();
                 });
                 el.addEventListener('change', () => {
+                    if (id === 'inp-children') renderChildrenAgeInputs();
                     if (id === 'inp-amount' || id === 'inp-paid-amount') handleFinancialAutoStatus();
                     updateInvoicePreview();
                 });
